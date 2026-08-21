@@ -1,257 +1,111 @@
-import React, { useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
-import { dummyPrompts } from '../services/mockData';
+// src/pages/PromptDetails.jsx
+import React from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import { ShoppingBag, Star, ShieldCheck, Copy, Sparkles, ArrowRight } from 'lucide-react';
 
 export default function PromptDetails() {
   const { id } = useParams();
-  
-  // پیدا کردن پرامپت مورد نظر از روی ID موجود در URL
-  const prompt = dummyPrompts.find((p) => p.id === id);
+  const navigate = useNavigate();
+  const { requireAuth } = useAuth();
 
-  // استیت شبیه‌سازی‌شده برای وضعیت خرید کاربر
-  const [isPurchased, setIsPurchased] = useState(false);
-  const [copied, setCopied] = useState(false);
-
-  if (!prompt) {
-    return (
-      <div style={{ textAlign: 'center', padding: '50px', direction: 'rtl' }}>
-        <h2>پرامپت مورد نظر یافت نشد!</h2>
-        <Link to="/">بازگشت به صفحه اصلی</Link>
-      </div>
-    );
-  }
-
-  const isFree = prompt.price === 0;
-  // اگر پرامپت رایگان باشد یا کاربر آن را خریده باشد، متن نشان داده می‌شود
-  const canViewPrompt = isFree || isPurchased;
-
-  // شبیه‌سازی عملیات خرید
-  const handlePurchase = () => {
-    // در آینده اینجا به درگاه پرداخت یا API بک‌اند متصل می‌شویم
-    const confirmBuy = window.confirm(`آیا از خرید این پرامپت به مبلغ ${prompt.price.toLocaleString('fa-IR')} تومان اطمینان دارید؟`);
-    if (confirmBuy) {
-      setIsPurchased(true);
-      alert('پرداخت موفقیت‌آمیز بود! متن پرامپت برای شما فعال شد.');
-    }
+  // داده‌های نمونه پرامپت
+  const promptData = {
+    id,
+    title: 'پرامپت پیشرفته تولید مقاله سئو شده با رعایت اصول لحن برند',
+    category: 'ChatGPT',
+    rating: 4.9,
+    reviewsCount: 28,
+    price: 150000,
+    seller: 'علی محمدی',
+    description: 'این پرامپت به شما کمک می‌کند مقالات بالای ۲۰۰۰ کلمه کاملاً سئو شده همراه با تیترهای H2 و H3 تولید کنید.',
+    tags: ['سئو', 'تولید محتوا', 'ChatGPT-4', 'بلاگ']
   };
 
-  // کپی کردن متن پرامپت در حافظه کاربر
-  const handleCopy = () => {
-    navigator.clipboard.writeText(prompt.content);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const handleAddToCart = () => {
+    // اجرای لاجیک دیوار ورود
+    const isAuthenticated = requireAuth(`/prompt/${id}`, () => {
+      // در صورت ورود کاربر، جنس به سبد اضافه شده و ریدایرکت می‌شود
+      alert('محصول به سبد خرید اضافه شد!');
+      navigate('/cart');
+    });
   };
 
   return (
-    <div style={styles.container}>
-      <Link to="/" style={styles.backBtn}>← بازگشت به لیست پرامپت‌ها</Link>
+    <div className="min-h-screen bg-slate-50 text-slate-800 dir-rtl font-sans py-8 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-4xl mx-auto space-y-6">
+        
+        {/* بازگشت */}
+        <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-xs text-slate-500 hover:text-slate-800 transition-colors">
+          <ArrowRight className="w-4 h-4" /> بازگشت به لیست
+        </button>
 
-      <div style={styles.grid}>
-        {/* ستون راست: اطلاعات و متن اصلی پرامپت */}
-        <div style={styles.mainInfo}>
-          <div style={styles.header}>
-            <span style={styles.badge}>{prompt.category}</span>
-            <h1 style={styles.title}>{prompt.title}</h1>
-            <p style={styles.seller}>فروشنده: <strong>{prompt.sellerName}</strong> | امتیاز: ★ {prompt.rating}</p>
-          </div>
-
-          <div style={styles.section}>
-            <h3>توضیحات</h3>
-            <p style={styles.description}>{prompt.description}</p>
-          </div>
-
-          {/* بخش حساس: باکس نمایش متن اصلی پرامپت */}
-          <div style={styles.promptBoxContainer}>
-            <h3>متن اصلی پرامپت</h3>
-            {canViewPrompt ? (
-              <div style={styles.unlockedBox}>
-                <pre style={styles.promptText}>{prompt.content}</pre>
-                <button onClick={handleCopy} style={styles.copyBtn}>
-                  {copied ? 'کپی شد! ✓' : 'کپی پرامپت'}
-                </button>
-              </div>
-            ) : (
-              <div style={styles.lockedBox}>
-                <div style={styles.lockIcon}>🔒</div>
-                <p>متن کامل پرامپت پس از خرید نمایش داده می‌شود.</p>
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* ستون چپ: کارت خرید و عکس نمونه */}
-        <div style={styles.sidebar}>
-          {prompt.sampleOutput && (
-            <div style={styles.imageCard}>
-              <h4>خروجی نمونه هوش مصنوعی</h4>
-              <img src={prompt.sampleOutput} alt="Sample Output" style={styles.sampleImg} />
+        <div className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+          
+          {/* نشان و دسته‌بندی */}
+          <div className="flex items-center justify-between">
+            <span className="bg-indigo-50 text-indigo-600 font-semibold px-3 py-1 rounded-lg text-xs">
+              {promptData.category}
+            </span>
+            <div className="flex items-center gap-1 text-amber-500 text-xs font-bold">
+              <Star className="w-4 h-4 fill-amber-500" />
+              <span>{promptData.rating}</span>
+              <span className="text-slate-400 font-normal">({promptData.reviewsCount} نظر)</span>
             </div>
-          )}
+          </div>
 
-          <div style={styles.buyCard}>
-            <div style={styles.priceRow}>
-              <span>قیمت:</span>
-              <span style={styles.priceText}>
-                {isFree ? 'رایگان' : `${prompt.price.toLocaleString('fa-IR')} تومان`}
+          {/* عنوان */}
+          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
+            {promptData.title}
+          </h1>
+
+          {/* فروشنده و ضمانت */}
+          <div className="flex flex-wrap items-center justify-between gap-4 py-3 border-y border-slate-100 text-xs text-slate-500">
+            <div className="flex items-center gap-2">
+              <span>فروشنده:</span>
+              <span className="font-semibold text-slate-800">{promptData.seller}</span>
+            </div>
+            <div className="flex items-center gap-1.5 text-emerald-600 font-medium">
+              <ShieldCheck className="w-4 h-4" />
+              <span>تست شده و با تضمین کارکرد</span>
+            </div>
+          </div>
+
+          {/* توضیحات */}
+          <div className="space-y-2">
+            <h3 className="text-sm font-bold text-slate-800">توضیحات پرامپت</h3>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              {promptData.description}
+            </p>
+          </div>
+
+          {/* برچسب‌ها */}
+          <div className="flex flex-wrap gap-2 pt-2">
+            {promptData.tags.map((tag, idx) => (
+              <span key={idx} className="bg-slate-100 text-slate-600 text-[11px] px-2.5 py-1 rounded-md">
+                #{tag}
               </span>
+            ))}
+          </div>
+
+          {/* باکس قیمت و دکمه خرید */}
+          <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 mt-6">
+            <div>
+              <span className="text-xs text-slate-400 block">قیمت نهایی:</span>
+              <span className="text-xl font-bold text-slate-900">{promptData.price.toLocaleString('fa-IR')} <span className="text-xs font-normal text-slate-500">تومان</span></span>
             </div>
 
-            {!canViewPrompt ? (
-              <button onClick={handlePurchase} style={styles.buyBtn}>
-                خرید و دریافت فوری
-              </button>
-            ) : (
-              <div style={styles.purchasedBadge}>
-                {isFree ? 'این پرامپت رایگان است' : 'شما این پرامپت را خریداری کرده‌اید'}
-              </div>
-            )}
+            <button
+              onClick={handleAddToCart}
+              className="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-8 py-3.5 rounded-xl text-sm transition-all shadow-md flex items-center justify-center gap-2"
+            >
+              <ShoppingBag className="w-4 h-4" />
+              <span>افزودن به سبد خرید</span>
+            </button>
           </div>
+
         </div>
       </div>
     </div>
   );
 }
-
-// استایل‌های پایه درون‌خطی
-const styles = {
-  container: {
-    maxWidth: '1100px',
-    margin: '0 auto',
-    padding: '30px 20px',
-    direction: 'rtl',
-    fontFamily: 'sans-serif',
-  },
-  backBtn: {
-    display: 'inline-block',
-    marginBottom: '20px',
-    color: '#4F46E5',
-    textDecoration: 'none',
-    fontWeight: 'bold',
-  },
-  grid: {
-    display: 'grid',
-    gridTemplateColumns: '2fr 1fr',
-    gap: '30px',
-  },
-  mainInfo: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '20px',
-  },
-  badge: {
-    backgroundColor: '#E0E7FF',
-    color: '#3730A3',
-    padding: '4px 10px',
-    borderRadius: '6px',
-    fontSize: '12px',
-    fontWeight: 'bold',
-  },
-  title: {
-    fontSize: '24px',
-    color: '#111827',
-    marginTop: '10px',
-  },
-  seller: {
-    color: '#6B7280',
-    fontSize: '14px',
-  },
-  description: {
-    color: '#374151',
-    lineHeight: '1.7',
-  },
-  promptBoxContainer: {
-    marginTop: '20px',
-  },
-  lockedBox: {
-    backgroundColor: '#F3F4F6',
-    border: '2px dashed #D1D5DB',
-    borderRadius: '10px',
-    padding: '40px',
-    textAlign: 'center',
-    color: '#6B7280',
-  },
-  lockIcon: {
-    fontSize: '32px',
-    marginBottom: '10px',
-  },
-  unlockedBox: {
-    backgroundColor: '#1E293B',
-    color: '#F8FAFC',
-    padding: '20px',
-    borderRadius: '10px',
-    position: 'relative',
-  },
-  promptText: {
-    whiteSpace: 'pre-wrap',
-    wordBreak: 'break-word',
-    fontFamily: 'monospace',
-    fontSize: '14px',
-    margin: 0,
-    direction: 'ltr', // متن پرامپت انگلیسی چپ‌به‌راست باشد
-    textAlign: 'left',
-  },
-  copyBtn: {
-    marginTop: '15px',
-    backgroundColor: '#10B981',
-    color: '#fff',
-    border: 'none',
-    padding: '8px 16px',
-    borderRadius: '6px',
-    cursor: 'pointer',
-    fontWeight: 'bold',
-  },
-  sidebar: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '20px',
-  },
-  imageCard: {
-    backgroundColor: '#fff',
-    border: '1px solid #E5E7EB',
-    borderRadius: '12px',
-    padding: '15px',
-  },
-  sampleImg: {
-    width: '100%',
-    borderRadius: '8px',
-    marginTop: '10px',
-  },
-  buyCard: {
-    backgroundColor: '#fff',
-    border: '1px solid #E5E7EB',
-    borderRadius: '12px',
-    padding: '20px',
-    boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)',
-  },
-  priceRow: {
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: '20px',
-    fontSize: '18px',
-  },
-  priceText: {
-    fontWeight: 'bold',
-    color: '#10B981',
-  },
-  buyBtn: {
-    width: '100%',
-    backgroundColor: '#4F46E5',
-    color: '#fff',
-    border: 'none',
-    padding: '12px',
-    borderRadius: '8px',
-    fontSize: '16px',
-    fontWeight: 'bold',
-    cursor: 'pointer',
-  },
-  purchasedBadge: {
-    backgroundColor: '#D1FAE5',
-    color: '#065F46',
-    padding: '10px',
-    borderRadius: '8px',
-    textAlign: 'center',
-    fontWeight: 'bold',
-    fontSize: '14px',
-  },
-};

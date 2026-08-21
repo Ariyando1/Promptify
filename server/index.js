@@ -1,19 +1,47 @@
-const express = require('express');
-const dotenv = require('dotenv');
-const cors = require('cors');
-const connectDB = require('./config/db');
+const express = require("express");
+const cors = require("cors");
+const mongoose = require("mongoose");
+require("dotenv").config();
 
-dotenv.config();
-connectDB();
+const authRoutes = require("./routes/authRoutes");
+const promptRoutes = require("./routes/promptRoutes");
 
 const app = express();
 
+// Middleware
 app.use(cors());
 app.use(express.json());
 
 // Routes
-app.use('/api/auth', require('./routes/authRoutes'));
-app.use('/api/prompts', require('./routes/promptRoutes'));
+app.use("/api/auth", authRoutes);
+app.use("/api/prompts", promptRoutes);
 
-const PORT = process.env.PORT || 5000;
+// 404 Route Handler
+app.use((req, res, next) => {
+  res.status(404).json({ message: "مسیر مورد نظر یافت نشد" });
+});
+
+// Global Error Handler
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(500).json({ message: "خطای داخلی سرور رخ داده است" });
+});
+
+// Database Connection
+const MONGO_URI = process.env.MONGO_URI;
+
+if (!MONGO_URI) {
+  console.error("خطا: آدرس دیتابیس (MONGO_URI) در فایل .env یافت نشد!");
+} else {
+  mongoose
+    .connect(MONGO_URI)
+    .then(() => console.log("MongoDB Connected Successfully"))
+    .catch((err) => {
+      console.error("MongoDB Connection Error:", err.message);
+      console.error("راهنمایی: احتمالاً IP شما در پنل MongoDB Atlas (Network Access) ثبت نشده یا آدرس کلستر اشتباه است.");
+    });
+}
+
+// Server Start
+const PORT = process.env.PORT || 5500;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));

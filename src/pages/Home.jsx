@@ -1,311 +1,167 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import PromptCard from '../components/PromptCard';
-import { dummyPrompts, dummyCategories } from '../services/mockData';
+// src/pages/Home.jsx
+import React from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { Search, Sparkles, MessageSquare, Image, Code, Zap, ShieldCheck, ArrowLeft, Star } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 
 export default function Home() {
-  const [selectedCategory, setSelectedCategory] = useState('all');
-  const [searchTerm, setSearchTerm] = useState('');
+  const navigate = useNavigate();
+  const { requireAuth } = useAuth();
 
-  // فیلتر بر اساس دسته‌بندی و عبارت جستجو
-  const filteredPrompts = dummyPrompts.filter((prompt) => {
-    const matchesCategory = selectedCategory === 'all' || prompt.category === selectedCategory;
-    const matchesSearch =
-      prompt.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      prompt.description.toLowerCase().includes(searchTerm.toLowerCase());
-    return matchesCategory && matchesSearch;
-  });
+  const featuredPrompts = [
+    { id: '1', title: 'پرامپت تولید مقاله سئو شده با رعایت اصول لحن برند', category: 'ChatGPT', price: 150000, rating: 4.9 },
+    { id: '2', title: 'پرامپت خلق پرتره‌های رئالیستیک و سینمایی', category: 'Midjourney', price: 85000, rating: 4.8 },
+    { id: '3', title: 'پرامپت کدنویسی کامپوننت‌های React و Tailwind', category: 'Claude', price: 200000, rating: 5.0 },
+  ];
+
+  const handlePromptClick = (id) => {
+    requireAuth(`/prompt/${id}`, () => {
+      navigate(`/prompt/${id}`);
+    });
+  };
 
   return (
-    <div style={styles.pageContainer}>
-      {/* ۱. بخش هیرو (Hero Section) */}
-      <section style={styles.hero}>
-        <div style={styles.heroContent}>
-          <span style={styles.heroBadge}>✨ بازارچه پرامپت‌های هوش مصنوعی</span>
-          <h1 style={styles.heroTitle}>
-            با بهترین پرامپت‌های <span style={{ color: '#818CF8' }}>Promptify</span>، ایده‌هات رو به واقعیت تبدیل کن
+    <div className="min-h-screen bg-slate-50 text-slate-800 dir-rtl font-sans pb-12">
+      
+      {/* Hero Section با رنگ Deep Indigo و Electric Violet */}
+      <section className="bg-brand-deep text-white py-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        {/* Glow Effect */}
+        <div className="absolute top-0 right-1/4 w-96 h-96 bg-brand-violet/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div className="max-w-5xl mx-auto text-center space-y-6 relative z-10">
+          <div className="inline-flex items-center gap-2 bg-brand-dark border border-brand-violet/30 px-4 py-1.5 rounded-full text-xs text-brand-violet font-semibold">
+            <Sparkles className="w-4 h-4 text-brand-violet" />
+            <span>مارکت‌پلیس هوشمند پرامپت‌های AI</span>
+          </div>
+
+          <h1 className="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight">
+            کشف، خرید و فروش بهترین <span className="text-brand-violet">پرامپت‌های هوش مصنوعی</span>
           </h1>
-          <p style={styles.heroSubtitle}>
-            مجموعه‌ای از دستورات حرفه‌ای ChatGPT، Midjourney، Claude و غیره را کشف کنید یا پرامپت‌های خود را ثبت کنید.
+
+          <p className="text-slate-300 text-xs sm:text-base max-w-2xl mx-auto leading-relaxed">
+            با پرامپت‌های مهندسی‌شده و تست‌ شده، سرعت تولید محتوا، کدنویسی و خلق تصاویر خود را ۱۰ برابر کنید.
           </p>
 
-          {/* باکس جستجو */}
-          <div style={styles.searchBox}>
-            <input
-              type="text"
-              placeholder="جستجوی پرامپت (مثلا: لوگو، سئو، عکاسی)..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              style={styles.searchInput}
-            />
-            <button style={styles.searchBtn}>جستجو</button>
+          {/* نوار جستجوی هیرو */}
+          <div className="max-w-2xl mx-auto pt-4">
+            <div 
+              onClick={() => navigate('/search')}
+              className="bg-brand-dark/90 border border-brand-violet/30 rounded-2xl p-3 flex items-center gap-3 cursor-pointer hover:border-brand-violet transition-all shadow-lg"
+            >
+              <Search className="w-5 h-5 text-brand-violet" />
+              <span className="text-slate-400 text-xs sm:text-sm">جستجوی پرامپت (مثلا: تولید محتوا، Midjourney...)</span>
+            </div>
           </div>
         </div>
       </section>
 
-      
+      {/* بخش دسته‌بندی‌ها */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <Link to="/search?category=chatgpt" className="bg-white border border-slate-200/80 p-4 rounded-2xl shadow-sm hover:border-brand-violet transition-all flex items-center gap-3 group">
+            <div className="p-2.5 bg-emerald-50 text-emerald-600 rounded-xl group-hover:scale-105 transition-transform">
+              <MessageSquare className="w-5 h-5" />
+            </div>
+            <div>
+              <h3 className="text-xs sm:text-sm font-bold text-slate-800">ChatGPT</h3>
+              <span className="text-[10px] text-slate-400">متنی و سئو</span>
+            </div>
+          </Link>
 
-      {/* ۳. بخش اصلی کاتالوگ و فیلترها */}
-      <section style={styles.catalogSection}>
-        <div style={styles.sectionHeader}>
-          <h2 style={styles.sectionTitle}>کاوش در پرامپت‌ها</h2>
-          <p style={styles.sectionSubtitle}>مدل هوش مصنوعی مورد نظر خود را انتخاب کنید</p>
+          <Link to="/search?category=midjourney" className="bg-white border border-slate-200/80 p-4 rounded-2xl shadow-sm hover:border-brand-violet transition-all flex items-center gap-3 group">
+            <div className="p-2.5 bg-purple-50 text-brand-violet rounded-xl group-hover:scale-105 transition-transform">
+              <Image className="w-5 h-5" />
+            </div>
+            <div>
+              <h3 className="text-xs sm:text-sm font-bold text-slate-800">Midjourney</h3>
+              <span className="text-[10px] text-slate-400">تصویر و art</span>
+            </div>
+          </Link>
+
+          <Link to="/search?category=claude" className="bg-white border border-slate-200/80 p-4 rounded-2xl shadow-sm hover:border-brand-violet transition-all flex items-center gap-3 group">
+            <div className="p-2.5 bg-amber-50 text-amber-600 rounded-xl group-hover:scale-105 transition-transform">
+              <Code className="w-5 h-5" />
+            </div>
+            <div>
+              <h3 className="text-xs sm:text-sm font-bold text-slate-800">Claude</h3>
+              <span className="text-[10px] text-slate-400">کد و تحلیل</span>
+            </div>
+          </Link>
+
+          <Link to="/search?category=dalle" className="bg-white border border-slate-200/80 p-4 rounded-2xl shadow-sm hover:border-brand-violet transition-all flex items-center gap-3 group">
+            <div className="p-2.5 bg-blue-50 text-blue-600 rounded-xl group-hover:scale-105 transition-transform">
+              <Zap className="w-5 h-5" />
+            </div>
+            <div>
+              <h3 className="text-xs sm:text-sm font-bold text-slate-800">DALL-E</h3>
+              <span className="text-[10px] text-slate-400">طراحی پوستر</span>
+            </div>
+          </Link>
+        </div>
+      </section>
+
+      {/* پرامپت‌های منتخب */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 space-y-6">
+        <div className="flex items-center justify-between">
+          <div>
+            <h2 className="text-lg sm:text-xl font-bold text-slate-900">پرامپت‌های برتر و محبوب</h2>
+            <p className="text-xs text-slate-500 mt-0.5">تست شده با بالاترین امتیاز کاربران</p>
+          </div>
+          <Link to="/search" className="text-xs font-semibold text-brand-violet hover:underline flex items-center gap-1">
+            <span>مشاهده همه</span>
+            <ArrowLeft className="w-3.5 h-3.5" />
+          </Link>
         </div>
 
-        {/* فیلتر دسته‌بندی‌ها */}
-        <div style={styles.categoryBar}>
-          {dummyCategories.map((cat) => (
-            <button
-              key={cat.id}
-              onClick={() => setSelectedCategory(cat.id)}
-              style={{
-                ...styles.categoryBtn,
-                backgroundColor: selectedCategory === cat.id ? '#4F46E5' : '#F3F4F6',
-                color: selectedCategory === cat.id ? '#fff' : '#374151',
-              }}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {featuredPrompts.map((prompt) => (
+            <div 
+              key={prompt.id}
+              onClick={() => handlePromptClick(prompt.id)}
+              className="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-brand-violet/50 transition-all cursor-pointer flex flex-col justify-between space-y-4"
             >
-              {cat.label}
-            </button>
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="bg-brand-light text-brand-violet font-semibold text-[10px] px-2.5 py-1 rounded-md">
+                    {prompt.category}
+                  </span>
+                  <div className="flex items-center gap-1 text-amber-500 text-xs font-bold">
+                    <Star className="w-3.5 h-3.5 fill-amber-500" />
+                    <span>{prompt.rating}</span>
+                  </div>
+                </div>
+                <h3 className="text-sm font-bold text-slate-800 leading-snug line-clamp-2">
+                  {prompt.title}
+                </h3>
+              </div>
+
+              <div className="border-t border-slate-100 pt-3 flex items-center justify-between">
+                <span className="text-xs font-bold text-slate-900">{prompt.price.toLocaleString('fa-IR')} تومان</span>
+                <button className="bg-brand-violet hover:bg-brand-violet-hover text-white text-xs font-semibold px-3 py-1.5 rounded-xl transition-all">
+                  مشاهده و خرید
+                </button>
+              </div>
+            </div>
           ))}
         </div>
-
-        {/* شبکه نمایش کارت‌ها */}
-        {filteredPrompts.length > 0 ? (
-          <div style={styles.grid}>
-            {filteredPrompts.map((prompt) => (
-              <PromptCard key={prompt.id} prompt={prompt} />
-            ))}
-          </div>
-        ) : (
-          <div style={styles.noResults}>
-            <p>هیچ پرامپتی با این مشخصات یافت نشد!</p>
-          </div>
-        )}
       </section>
 
-      {/* ۴. بخش مزایا */}
-      <section style={styles.featuresSection}>
-        <h2 style={{ ...styles.sectionTitle, textAlign: 'center', marginBottom: '40px' }}>
-          چرا Promptify؟
-        </h2>
-        <div style={styles.featuresGrid}>
-          <div style={styles.featureCard}>
-            <div style={styles.featureIcon}>⚡</div>
-            <h3>دسترسی فوری</h3>
-            <p>بلافاصله پس از خرید، متن کامل پرامپت در اختیار شما قرار می‌گیرد.</p>
+      {/* بنر دعوت به فروشندگی */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
+        <div className="bg-brand-deep text-white rounded-3xl p-8 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6 relative overflow-hidden">
+          <div className="space-y-2 text-center sm:text-right relative z-10">
+            <h3 className="text-lg sm:text-xl font-bold">می‌خواهید از پرامپت‌های خود کسب درآمد کنید؟</h3>
+            <p className="text-xs sm:text-sm text-slate-300">پرامپت‌های خود را در پرامپتیفای ثبت کنید و به هزاران کاربر بفروشید.</p>
           </div>
-          <div style={styles.featureCard}>
-            <div style={styles.featureIcon}>🎯</div>
-            <h3>تست و تایید شده</h3>
-            <p>پرامپت‌های باکیفیت و ساختاریافته برای مدل‌های مختلف AI.</p>
-          </div>
-          <div style={styles.featureCard}>
-            <div style={styles.featureIcon}>💎</div>
-            <h3>اشتراک‌گذاری و فروش</h3>
-            <p>پرامپت‌های کاربردی خود را ثبت کرده و با دیگران به اشتراک بگذارید.</p>
-          </div>
+          <Link
+            to="/seller"
+            className="bg-brand-violet hover:bg-brand-violet-hover text-white font-semibold px-6 py-3 rounded-xl text-xs sm:text-sm transition-all shrink-0 relative z-10"
+          >
+            ورود به پنل فروشندگان
+          </Link>
         </div>
       </section>
 
-      {/* ۵. بنر دعوت از فروشندگان */}
-      <section style={styles.ctaBanner}>
-        <div style={styles.ctaContent}>
-          <h2>پرامپت‌های خود را در Promptify به اشتراک بگذارید</h2>
-          <p>دستورات هوش مصنوعی خود را ثبت کنید تا دیگران هم از آن استفاده کنند.</p>
-        </div>
-        <Link to="/create" style={styles.ctaBtn}>
-          ثبت پرامپت جدید ←
-        </Link>
-      </section>
     </div>
   );
 }
-
-const styles = {
-  pageContainer: {
-    direction: 'rtl',
-    fontFamily: 'sans-serif',
-    backgroundColor: '#FAFAFA',
-    color: '#111827',
-  },
-  hero: {
-    backgroundColor: '#0F172A',
-    color: '#fff',
-    padding: '80px 20px',
-    textAlign: 'center',
-    display: 'flex',
-    justifyContent: 'center',
-  },
-  heroContent: {
-    maxWidth: '800px',
-  },
-  heroBadge: {
-    backgroundColor: 'rgba(99, 102, 241, 0.2)',
-    color: '#818CF8',
-    padding: '6px 16px',
-    borderRadius: '20px',
-    fontSize: '13px',
-    fontWeight: 'bold',
-  },
-  heroTitle: {
-    fontSize: '36px',
-    fontWeight: '800',
-    lineHeight: '1.3',
-    margin: '20px 0',
-  },
-  heroSubtitle: {
-    color: '#94A3B8',
-    fontSize: '16px',
-    lineHeight: '1.6',
-    marginBottom: '35px',
-  },
-  searchBox: {
-    display: 'flex',
-    gap: '10px',
-    maxWidth: '550px',
-    margin: '0 auto',
-    backgroundColor: '#fff',
-    padding: '6px',
-    borderRadius: '12px',
-  },
-  searchInput: {
-    flex: 1,
-    border: 'none',
-    padding: '12px 16px',
-    fontSize: '14px',
-    outline: 'none',
-    borderRadius: '8px',
-  },
-  searchBtn: {
-    backgroundColor: '#4F46E5',
-    color: '#fff',
-    border: 'none',
-    padding: '0 24px',
-    borderRadius: '8px',
-    fontWeight: 'bold',
-    cursor: 'pointer',
-  },
-  demoNoticeSection: {
-    maxWidth: '900px',
-    margin: '-30px auto 40px auto',
-    backgroundColor: '#fff',
-    borderRadius: '16px',
-    padding: '20px 30px',
-    display: 'flex',
-    justifyContent: 'space-around',
-    alignItems: 'center',
-    boxShadow: '0 10px 25px -5px rgba(0,0,0,0.08)',
-    position: 'relative',
-    zIndex: 10,
-    border: '1px solid #E5E7EB',
-  },
-  noticeItem: {
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    textAlign: 'center',
-  },
-  noticeTitle: {
-    fontSize: '15px',
-    color: '#111827',
-  },
-  noticeSub: {
-    fontSize: '12px',
-    color: '#6B7280',
-    marginTop: '4px',
-  },
-  statDivider: {
-    width: '1px',
-    height: '35px',
-    backgroundColor: '#E5E7EB',
-  },
-  catalogSection: {
-    maxWidth: '1200px',
-    margin: '0 auto',
-    padding: '40px 20px',
-  },
-  sectionHeader: {
-    marginBottom: '25px',
-  },
-  sectionTitle: {
-    fontSize: '22px',
-    fontWeight: 'bold',
-    margin: 0,
-  },
-  sectionSubtitle: {
-    color: '#6B7280',
-    fontSize: '14px',
-    marginTop: '5px',
-  },
-  categoryBar: {
-    display: 'flex',
-    gap: '10px',
-    marginBottom: '30px',
-    flexWrap: 'wrap',
-  },
-  categoryBtn: {
-    padding: '8px 18px',
-    borderRadius: '30px',
-    border: 'none',
-    cursor: 'pointer',
-    fontWeight: 'bold',
-    fontSize: '13px',
-    transition: 'all 0.2s',
-  },
-  grid: {
-    display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
-    gap: '24px',
-  },
-  noResults: {
-    textAlign: 'center',
-    padding: '50px',
-    color: '#6B7280',
-  },
-  featuresSection: {
-    maxWidth: '1200px',
-    margin: '60px auto',
-    padding: '0 20px',
-  },
-  featuresGrid: {
-    display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-    gap: '20px',
-  },
-  featureCard: {
-    backgroundColor: '#fff',
-    padding: '30px',
-    borderRadius: '12px',
-    border: '1px solid #E5E7EB',
-    textAlign: 'center',
-  },
-  featureIcon: {
-    fontSize: '32px',
-    marginBottom: '15px',
-  },
-  ctaBanner: {
-    maxWidth: '1200px',
-    margin: '60px auto 80px auto',
-    backgroundColor: '#4F46E5',
-    color: '#fff',
-    borderRadius: '20px',
-    padding: '40px 50px',
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    flexWrap: 'wrap',
-    gap: '20px',
-  },
-  ctaContent: {
-    maxWidth: '600px',
-  },
-  ctaBtn: {
-    backgroundColor: '#fff',
-    color: '#4F46E5',
-    textDecoration: 'none',
-    padding: '14px 28px',
-    borderRadius: '10px',
-    fontWeight: 'bold',
-    fontSize: '15px',
-  },
-};

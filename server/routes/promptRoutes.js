@@ -1,16 +1,15 @@
 const express = require('express');
 const router = express.Router();
 const { getPrompts, getPromptById, createPrompt } = require('../controllers/promptController');
-const { protect } = require('../middleware/authMiddleware');
-const { optionalAuth } = require('../middleware/optionalAuth');
+const { protect, optionalAuth } = require('../middleware/authMiddleware');
 
-// لیست عمومی + تشخیص لاگین
+// دریافت لیست پرامپت‌ها
 router.get('/', optionalAuth, getPrompts);
 
-// مشاهده تک پرامپت (نیاز به لاگین)
-router.get('/:id', protect, getPromptById);
+// دریافت یک پرامپت خاص
+router.get('/:id', optionalAuth, getPromptById);
 
-// ثبت پرامپت جدید
-router.post('/', createPrompt);
+// ساخت پرامپت جدید (نیازمند لاگین)
+router.post('/', protect, createPrompt);
 
 module.exports = router;
