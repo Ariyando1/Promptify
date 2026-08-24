@@ -1,139 +1,78 @@
+// src/components/PromptCard.jsx
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { Star, ShoppingBag, User, ArrowLeft } from 'lucide-react';
 
 export default function PromptCard({ prompt }) {
   const isFree = prompt.price === 0;
 
   return (
-    <div style={styles.card}>
+    <div className="group bg-white dark:bg-[#130E2A] border border-slate-200/80 dark:border-purple-500/20 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-purple-500/10 dark:hover:border-purple-500/40 dir-rtl font-sans">
       {/* بخش تصویر پیش‌نمایش یا کاور متنی */}
-      <div style={styles.imageContainer}>
+      <div className="relative h-44 sm:h-48 w-full bg-[#FAFAFC] dark:bg-[#0E0A21] overflow-hidden">
         {prompt.sampleOutput ? (
-          <img src={prompt.sampleOutput} alt={prompt.title} style={styles.image} />
+          <img 
+            src={prompt.sampleOutput} 
+            alt={prompt.title} 
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" 
+          />
         ) : (
-          <div style={styles.placeholderImage}>
+          <div className="w-full h-full flex items-center justify-center text-[#64748B] dark:text-slate-400 font-bold text-base sm:text-lg">
             <span>{prompt.category}</span>
           </div>
         )}
-        <span style={styles.badge}>{prompt.category}</span>
+        
+        {/* بج دسته‌بندی */}
+        <span className="absolute top-3 right-3 bg-[#090710]/70 dark:bg-[#090710]/80 backdrop-blur-md text-white dark:text-slate-200 text-[11px] sm:text-xs font-semibold px-2.5 py-1 rounded-lg border border-white/10">
+          {prompt.category}
+        </span>
       </div>
 
       {/* محتوای کارت */}
-      <div style={styles.content}>
-        <h3 style={styles.title}>{prompt.title}</h3>
-        <p style={styles.description}>{prompt.description}</p>
+      <div className="p-4 sm:p-5 flex flex-col flex-grow gap-3">
+        <h3 className="text-sm sm:text-base font-bold text-[#0F172A] dark:text-slate-100 line-clamp-1 group-hover:text-[#7C3AED] dark:group-hover:text-purple-400 transition-colors">
+          {prompt.title}
+        </h3>
+        
+        <p className="text-xs sm:text-sm text-[#64748B] dark:text-slate-400 line-clamp-2 leading-relaxed font-medium">
+          {prompt.description}
+        </p>
 
-        <div style={styles.sellerInfo}>
-          <span>فروشنده: {prompt.sellerName}</span>
-          <span>★ {prompt.rating} ({prompt.salesCount})</span>
+        {/* اطلاعات فروشنده و امتیاز */}
+        <div className="flex items-center justify-between text-xs text-[#64748B] dark:text-slate-400 mt-auto pt-2 font-medium">
+          <div className="flex items-center gap-1.5 truncate">
+            <User className="w-3.5 h-3.5 text-[#7C3AED] dark:text-purple-400 shrink-0" />
+            <span className="truncate">{prompt.sellerName}</span>
+          </div>
+
+          <div className="flex items-center gap-1 shrink-0 font-semibold dir-ltr">
+            <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+            <span className="text-[#0F172A] dark:text-slate-200">{prompt.rating}</span>
+            <span className="text-[#64748B] dark:text-slate-500">({prompt.salesCount})</span>
+          </div>
         </div>
 
-        <div style={styles.footer}>
-          <div style={styles.priceTag}>
+        {/* فوتر کارت و دکمه اکشن */}
+        <div className="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-purple-500/15 mt-1">
+          <div className="text-xs sm:text-sm font-extrabold">
             {isFree ? (
-              <span style={{ color: '#10B981', fontWeight: 'bold' }}>رایگان</span>
+              <span className="text-emerald-500 dark:text-emerald-400">رایگان</span>
             ) : (
-              <span>{prompt.price.toLocaleString('fa-IR')} تومان</span>
+              <span className="text-[#0F172A] dark:text-slate-100">
+                {prompt.price.toLocaleString('fa-IR')} <span className="text-[10px] font-normal text-[#64748B] dark:text-slate-400">تومان</span>
+              </span>
             )}
           </div>
           
-          <Link to={`/prompt/${prompt.id}`} style={styles.button}>
-            مشاهده و خرید
+          <Link 
+            to={`/prompt/${prompt.id}`} 
+            className="inline-flex items-center gap-1 bg-[#7C3AED] hover:bg-[#6D28D9] active:scale-95 text-white font-bold text-xs px-3 sm:px-3.5 py-2 rounded-xl transition-all shadow-md shadow-purple-500/20"
+          >
+            <span>مشاهده</span>
+            <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
           </Link>
         </div>
       </div>
     </div>
   );
 }
-
-// استایل‌های پایه درون‌خطی (Inline Styles) برای نمونه - می‌توانید بعداً به Tailwind یا CSS تبدیل کنید
-const styles = {
-  card: {
-    border: '1px solid #E5E7EB',
-    borderRadius: '12px',
-    overflow: 'hidden',
-    backgroundColor: '#fff',
-    display: 'flex',
-    flexDirection: 'column',
-    justifyContent: 'space-between',
-    transition: 'transform 0.2s',
-    boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)',
-  },
-  imageContainer: {
-    position: 'relative',
-    height: '180px',
-    backgroundColor: '#F3F4F6',
-  },
-  image: {
-    width: '100%',
-    height: '100%',
-    objectFit: 'cover',
-  },
-  placeholderImage: {
-    width: '100%',
-    height: '100%',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    color: '#9CA3AF',
-    fontWeight: 'bold',
-    fontSize: '18px',
-  },
-  badge: {
-    position: 'absolute',
-    top: '10px',
-    right: '10px',
-    backgroundColor: 'rgba(0, 0, 0, 0.7)',
-    color: '#fff',
-    padding: '4px 8px',
-    borderRadius: '6px',
-    fontSize: '12px',
-  },
-  content: {
-    padding: '16px',
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '10px',
-    flexGrow: 1,
-  },
-  title: {
-    fontSize: '16px',
-    fontWeight: 'bold',
-    margin: 0,
-    color: '#1F2937',
-    lineHeight: '1.4',
-  },
-  description: {
-    fontSize: '13px',
-    color: '#6B7280',
-    margin: 0,
-    lineHeight: '1.5',
-  },
-  sellerInfo: {
-    display: 'flex',
-    justifyContent: 'space-between',
-    fontSize: '12px',
-    color: '#9CA3AF',
-    marginTop: 'auto',
-  },
-  footer: {
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingTop: '12px',
-    borderTop: '1px solid #F3F4F6',
-  },
-  priceTag: {
-    fontSize: '14px',
-    fontWeight: 'bold',
-    color: '#111827',
-  },
-  button: {
-    backgroundColor: '#4F46E5',
-    color: '#fff',
-    textDecoration: 'none',
-    padding: '6px 12px',
-    borderRadius: '6px',
-    fontSize: '13px',
-  },
-};

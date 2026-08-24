@@ -2,7 +2,7 @@
 import React from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { ShoppingBag, Star, ShieldCheck, Copy, Sparkles, ArrowRight } from 'lucide-react';
+import { ShoppingBag, Star, ShieldCheck, ArrowRight, User, Tag } from 'lucide-react';
 
 export default function PromptDetails() {
   const { id } = useParams();
@@ -24,82 +24,93 @@ export default function PromptDetails() {
 
   const handleAddToCart = () => {
     // اجرای لاجیک دیوار ورود
-    const isAuthenticated = requireAuth(`/prompt/${id}`, () => {
-      // در صورت ورود کاربر، جنس به سبد اضافه شده و ریدایرکت می‌شود
+    requireAuth(`/prompt/${id}`, () => {
       alert('محصول به سبد خرید اضافه شد!');
       navigate('/cart');
     });
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800 dir-rtl font-sans py-8 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto space-y-6">
+    <div className="min-h-screen bg-[#FAFAFC] dark:bg-[#090710] text-[#0F172A] dark:text-slate-100 dir-rtl font-sans py-6 sm:py-8 md:py-10 lg:py-12 xl:py-16 px-3 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-24 transition-colors duration-300">
+      <div className="max-w-4xl mx-auto space-y-4 sm:space-y-6">
         
         {/* بازگشت */}
-        <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-xs text-slate-500 hover:text-slate-800 transition-colors">
-          <ArrowRight className="w-4 h-4" /> بازگشت به لیست
+        <button 
+          onClick={() => navigate(-1)} 
+          className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#64748B] hover:text-[#7C3AED] dark:text-slate-400 dark:hover:text-purple-400 transition-colors cursor-pointer"
+        >
+          <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" /> 
+          <span>بازگشت به لیست</span>
         </button>
 
-        <div className="bg-white border border-slate-200/80 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+        {/* کارت اصلی جزئیات پرامپت */}
+        <div className="bg-white dark:bg-[#130E2A] border border-slate-200/80 dark:border-purple-500/20 rounded-xl sm:rounded-2xl lg:rounded-3xl p-4 sm:p-6 lg:p-8 shadow-sm space-y-5 sm:space-y-6 transition-all">
           
-          {/* نشان و دسته‌بندی */}
-          <div className="flex items-center justify-between">
-            <span className="bg-indigo-50 text-indigo-600 font-semibold px-3 py-1 rounded-lg text-xs">
+          {/* نشان و دسته‌بندی و امتیاز */}
+          <div className="flex items-center justify-between gap-2">
+            <span className="bg-purple-50 dark:bg-purple-950/40 text-[#7C3AED] dark:text-purple-300 border border-purple-100 dark:border-purple-800/30 font-bold px-3 py-1 rounded-lg text-xs sm:text-sm">
               {promptData.category}
             </span>
-            <div className="flex items-center gap-1 text-amber-500 text-xs font-bold">
+            <div className="flex items-center gap-1.5 text-amber-500 text-xs sm:text-sm font-bold bg-amber-50 dark:bg-amber-950/30 px-2.5 py-1 rounded-lg border border-amber-200/60 dark:border-amber-900/30">
               <Star className="w-4 h-4 fill-amber-500" />
               <span>{promptData.rating}</span>
-              <span className="text-slate-400 font-normal">({promptData.reviewsCount} نظر)</span>
+              <span className="text-[#64748B] dark:text-slate-400 font-normal">({promptData.reviewsCount} نظر)</span>
             </div>
           </div>
 
           {/* عنوان */}
-          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
+          <h1 className="text-base sm:text-xl md:text-2xl lg:text-3xl font-black text-[#0F172A] dark:text-white leading-snug sm:leading-tight">
             {promptData.title}
           </h1>
 
           {/* فروشنده و ضمانت */}
-          <div className="flex flex-wrap items-center justify-between gap-4 py-3 border-y border-slate-100 text-xs text-slate-500">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-3 sm:py-4 border-y border-slate-100 dark:border-purple-500/10 text-xs sm:text-sm text-[#64748B] dark:text-slate-400">
             <div className="flex items-center gap-2">
+              <User className="w-4 h-4 text-[#7C3AED]" />
               <span>فروشنده:</span>
-              <span className="font-semibold text-slate-800">{promptData.seller}</span>
+              <span className="font-bold text-[#0F172A] dark:text-slate-200">{promptData.seller}</span>
             </div>
-            <div className="flex items-center gap-1.5 text-emerald-600 font-medium">
-              <ShieldCheck className="w-4 h-4" />
+            <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-bold">
+              <ShieldCheck className="w-4.5 h-4.5" />
               <span>تست شده و با تضمین کارکرد</span>
             </div>
           </div>
 
           {/* توضیحات */}
           <div className="space-y-2">
-            <h3 className="text-sm font-bold text-slate-800">توضیحات پرامپت</h3>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <h3 className="text-xs sm:text-sm font-bold text-[#0F172A] dark:text-slate-200">توضیحات پرامپت</h3>
+            <p className="text-xs sm:text-sm lg:text-base text-[#64748B] dark:text-slate-400 leading-relaxed sm:leading-relaxed">
               {promptData.description}
             </p>
           </div>
 
           {/* برچسب‌ها */}
-          <div className="flex flex-wrap gap-2 pt-2">
+          <div className="flex flex-wrap gap-2 pt-1">
             {promptData.tags.map((tag, idx) => (
-              <span key={idx} className="bg-slate-100 text-slate-600 text-[11px] px-2.5 py-1 rounded-md">
-                #{tag}
+              <span 
+                key={idx} 
+                className="inline-flex items-center gap-1 bg-[#FAFAFC] dark:bg-[#0E0A21] border border-slate-200/80 dark:border-purple-500/15 text-[#64748B] dark:text-slate-300 text-[11px] sm:text-xs px-2.5 py-1 rounded-lg font-medium"
+              >
+                <Tag className="w-3 h-3 text-[#7C3AED]" />
+                <span>{tag}</span>
               </span>
             ))}
           </div>
 
           {/* باکس قیمت و دکمه خرید */}
-          <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 mt-6">
+          <div className="bg-[#FAFAFC] dark:bg-[#0E0A21] border border-slate-200 dark:border-purple-500/20 rounded-xl sm:rounded-2xl p-4 sm:p-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 mt-6">
             <div>
-              <span className="text-xs text-slate-400 block">قیمت نهایی:</span>
-              <span className="text-xl font-bold text-slate-900">{promptData.price.toLocaleString('fa-IR')} <span className="text-xs font-normal text-slate-500">تومان</span></span>
+              <span className="text-xs text-[#64748B] dark:text-slate-400 block font-medium">قیمت نهایی:</span>
+              <span className="text-lg sm:text-2xl font-black text-[#0F172A] dark:text-white">
+                {promptData.price.toLocaleString('fa-IR')} <span className="text-xs font-normal text-[#64748B] dark:text-slate-400">تومان</span>
+              </span>
             </div>
 
             <button
               onClick={handleAddToCart}
-              className="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-8 py-3.5 rounded-xl text-sm transition-all shadow-md flex items-center justify-center gap-2"
+              className="w-full sm:w-auto bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-bold px-6 sm:px-8 py-3 sm:py-3.5 rounded-xl text-xs sm:text-sm transition-all shadow-md shadow-purple-500/20 flex items-center justify-center gap-2 active:scale-95"
             >
-              <ShoppingBag className="w-4 h-4" />
+              <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5" />
               <span>افزودن به سبد خرید</span>
             </button>
           </div>
