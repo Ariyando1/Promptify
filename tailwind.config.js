@@ -7,12 +7,15 @@ export default {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['Vazirmatn', 'sans-serif'],
+      },
       colors: {
         brand: {
-          deep: '#0F172A',         // سورمه‌ای تیره هیرو
-          violet: '#9333EA',       // بنفش درخشان اصلی (Bright Purple)
+          deep: '#0F172A',         // سورمه‌ای تیره
+          violet: '#9333EA',       // بنفش درخشان اصلی
           'violet-hover': '#7E22CE',
-          light: '#FAF5FF',        // بنفش بسیار روشن برای تگ‌ها
+          light: '#FAF5FF',        // بنفش روشن تگ‌ها
           cardBg: '#FFFFFF',
         },
       },
