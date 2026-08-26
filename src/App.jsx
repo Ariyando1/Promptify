@@ -8,6 +8,15 @@ import {
 import { AuthProvider, useAuth } from './context/AuthContext';
 import AuthModal from './components/AuthModal';
 import MobileBottomNav from './components/MobileBottomNav';
+import Footer from './components/Footer';
+
+
+
+
+
+
+
+
 
 import Home from './pages/Home';
 import Categories from './pages/Categories';
@@ -156,57 +165,7 @@ function Header({ darkMode, setDarkMode }) {
   );
 }
 
-// کامپوننت فوتر سایت
-function Footer() {
-  return (
-    <footer className="hidden md:block bg-white dark:bg-[#090710] border-t border-slate-200/80 dark:border-purple-500/20 text-[#64748B] dark:text-slate-400 text-xs mt-16 font-medium">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 md:grid-cols-4 gap-8">
-        <div className="space-y-3">
-          <div className="flex items-center gap-2 text-[#0F172A] dark:text-white font-black text-base">
-            <Sparkles className="w-5 h-5 text-[#7C3AED]" />
-            <span>پرامپتیفای</span>
-          </div>
-          <p className="leading-relaxed">
-            بازارچه تخصصی خرید و فروش پرامپت‌های هوش مصنوعی برای تولید محتوا، کدنویسی، طراحی تصویر و کسب‌وکار.
-          </p>
-        </div>
 
-        <div>
-          <h4 className="font-bold text-[#0F172A] dark:text-slate-200 text-sm mb-3">دسترسی سریع</h4>
-          <ul className="space-y-2">
-            <li><Link to="/categories" className="hover:text-[#7C3AED]">دسته‌بندی پرامپت‌ها</Link></li>
-            <li><Link to="/search" className="hover:text-[#7C3AED]">جستجوی پیشرفته</Link></li>
-            <li><Link to="/seller" className="hover:text-[#7C3AED]">کسب درآمد / کسب پنل فروشندگی</Link></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 className="font-bold text-[#0F172A] dark:text-slate-200 text-sm mb-3">پشتیبانی</h4>
-          <ul className="space-y-2">
-            <li><Link to="/contact" className="hover:text-[#7C3AED]">تماس با ما</Link></li>
-            <li><a href="#" className="hover:text-[#7C3AED]">قوانین و مقررات</a></li>
-            <li><a href="#" className="hover:text-[#7C3AED]">حریم خصوصی</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 className="font-bold text-[#0F172A] dark:text-slate-200 text-sm mb-3">امنیت خرید</h4>
-          <p className="leading-relaxed mb-3">
-            تمامی پرامپت‌ها قبل از انتشار بررسی شده و تست خروجی کامل دریافت می‌کنند.
-          </p>
-          <div className="flex items-center gap-2 text-emerald-500 font-bold">
-            <ShieldCheck className="w-4 h-4" />
-            <span>ضمانت کیفیت خروجی</span>
-          </div>
-        </div>
-      </div>
-
-      <div className="border-t border-slate-100 dark:border-purple-500/10 py-4 text-center text-[11px]">
-        کلیه حقوق این وب‌سایت متعلق به پرامپتیفای می‌باشد.
-      </div>
-    </footer>
-  );
-}
 
 export default function App() {
   const [darkMode, setDarkMode] = useState(() => localStorage.getItem('theme') === 'dark');
