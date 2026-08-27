@@ -9,7 +9,7 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import AuthModal from './components/AuthModal';
 import MobileBottomNav from './components/MobileBottomNav';
 import Footer from './components/Footer';
-
+import Logo from './components/logo';
 
 
 
@@ -48,7 +48,7 @@ function Header({ darkMode, setDarkMode }) {
         <div className="flex items-center gap-6">
           <Link to="/" className="flex items-center gap-2 group">
             <div className="p-2 bg-[#7C3AED] rounded-xl text-white shadow-md shadow-purple-500/20 group-hover:scale-105 transition-transform">
-              <Sparkles className="w-5 h-5" />
+              <Logo />
             </div>
             <span className="text-lg sm:text-xl font-black text-[#0F172A] dark:text-white tracking-tight">
               پرامپتیفای

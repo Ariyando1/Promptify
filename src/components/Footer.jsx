@@ -84,11 +84,7 @@ export default function Footer() {
               بازارچه تخصصی خرید و فروش پرامپت‌های هوش مصنوعی. بهترین دستورات کاربردی برای ChatGPT، Midjourney، Claude و DeepSeek.
             </p>
             
-            {/* تگ وضعیت آنلاین */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-semibold">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>اتصال به سرویس‌های AI: فعال</span>
-            </div>
+          
           </div>
 
           {/* ستون دوم: صفحات اصلی */}
