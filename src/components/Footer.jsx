@@ -1,12 +1,13 @@
 // src/components/Footer.jsx
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  Sparkles, 
-  ArrowUpRight, 
-  Send, 
-  MessageCircle, 
-  ArrowUp
+import {
+  Sparkles,
+  ArrowUpRight,
+  Mail,
+  Phone,
+  ArrowUp,
+  Search
 } from 'lucide-react';
 
 export default function Footer() {
@@ -23,79 +24,28 @@ export default function Footer() {
   ];
 
   return (
-    <footer 
-      dir="rtl" 
-      className="relative w-full bg-white dark:bg-[#08060F] text-slate-800 dark:text-slate-100 border-t border-slate-200/80 dark:border-[#7C3AED]/20 pt-10 xs:pt-12 sm:pt-14 md:pt-16 pb-8 transition-colors duration-300 font-sans overflow-hidden"
+    <footer
+      dir="rtl"
+      className="relative w-full bg-white dark:bg-[#08060F] text-slate-800 dark:text-slate-100 border-t border-slate-200/80 dark:border-[#7C3AED]/20 pt-8 sm:pt-10 md:pt-12 lg:pt-14 xl:pt-16 pb-6 sm:pb-8 transition-colors duration-300 font-sans overflow-hidden"
     >
       {/* Glow Effect پس‌زمینه */}
-      <div className="absolute bottom-0 right-1/2 translate-x-1/2 w-[300px] xs:w-[400px] sm:w-[500px] h-[150px] xs:h-[200px] bg-[#7C3AED]/10 blur-[100px] xs:blur-[120px] pointer-events-none rounded-full" />
+      <div className="absolute bottom-0 right-1/2 translate-x-1/2 w-[250px] xs:w-[350px] sm:w-[450px] md:w-[550px] lg:w-[650px] h-[120px] sm:h-[180px] bg-[#7C3AED]/10 blur-[90px] sm:blur-[120px] pointer-events-none rounded-full" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 relative z-10">
-        
-        {/* ========================= بخش خبرنامه (Newsletter CTA) ========================= */}
-        <div className="mb-10 xs:mb-12 sm:mb-14 md:mb-16 bg-slate-50 dark:bg-[#120E24] border border-slate-200/80 dark:border-[#7C3AED]/30 rounded-2xl xs:rounded-3xl p-6 sm:p-8 md:p-10 shadow-xl shadow-purple-500/5 backdrop-blur-md">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-            
-            <div className="md:col-span-7 space-y-2 text-center md:text-right flex flex-col items-center md:items-start">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#7C3AED]/10 dark:bg-[#7C3AED]/20 text-[#7C3AED] text-xs font-bold border border-[#7C3AED]/20">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>خبرنامه اختصاصی Promptify</span>
-              </div>
-              <h3 className="text-lg xs:text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
-                دریافت جدیدترین پرامپت‌ها و هوش مصنوعی
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-lg leading-relaxed">
-                با عضویت در خبرنامه، هفتگی برترین پرامپت‌های ChatGPT، Midjourney و تکنیک‌های مهندسی پرامپت را دریافت کنید.
-              </p>
-            </div>
-
-            <div className="md:col-span-5 w-full">
-              <form onSubmit={(e) => e.preventDefault()} className="flex items-center bg-white dark:bg-[#08060F] p-1.5 rounded-2xl border border-slate-200 dark:border-[#7C3AED]/30 focus-within:border-[#7C3AED] transition-all shadow-sm">
-                <input
-                  type="email"
-                  placeholder="ایمیل خود را وارد کنید..."
-                  className="w-full bg-transparent outline-none px-3 text-xs sm:text-sm text-slate-800 dark:text-white placeholder-slate-400 text-center md:text-right"
-                />
-                <button
-                  type="submit"
-                  className="bg-[#7C3AED] hover:bg-[#6D28D9] text-white px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 shrink-0 transition-all active:scale-95 shadow-md shadow-[#7C3AED]/30"
-                >
-                  <span>عضویت</span>
-                  <Send className="w-3.5 h-3.5 rotate-180" />
-                </button>
-              </form>
-            </div>
-
-          </div>
-        </div>
+      <div className="max-w-7xl mx-auto px-3 xs:px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-20 relative z-10">
 
         {/* ========================= شبکه‌بندی ستون‌های فوتر ========================= */}
-        <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-5 gap-8 sm:gap-10 pb-12 border-b border-slate-200/80 dark:border-[#7C3AED]/15 text-center xs:text-right">
-          
-          {/* ستون اول: درباره برند */}
-          <div className="space-y-4 xs:col-span-2 md:col-span-2 flex flex-col items-center xs:items-start">
-            <div className="flex items-center gap-2">
-              <span className="text-xl font-black text-slate-900 dark:text-white tracking-tight">
-                Promptify
-              </span>
-              <Sparkles className="w-4 h-4 text-[#7C3AED] shrink-0" />
-            </div>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium max-w-sm">
-              بازارچه تخصصی خرید و فروش پرامپت‌های هوش مصنوعی. بهترین دستورات کاربردی برای ChatGPT، Midjourney، Claude و DeepSeek.
-            </p>
-            
-          
-          </div>
+        <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-6 xs:gap-8 sm:gap-10 md:gap-8 lg:gap-10 pb-8 sm:pb-10 md:pb-12 border-b border-slate-200/80 dark:border-[#7C3AED]/15 text-center xs:text-right">
 
-          {/* ستون دوم: صفحات اصلی */}
-          <div className="space-y-3 sm:space-y-4 flex flex-col items-center xs:items-start">
+          {/* ستون اول (راست): صفحات اصلی */}
+          <div className="space-y-2.5 xs:space-y-3 sm:space-y-4 flex flex-col items-center xs:items-start">
             <h4 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-200 uppercase tracking-wider">
               صفحات اصلی
             </h4>
-            <ul className="space-y-2.5 text-xs sm:text-sm font-medium flex flex-col items-center xs:items-start">
+            <ul className="space-y-2 xs:space-y-2.5 text-xs sm:text-sm font-medium flex flex-col items-center xs:items-start">
               <li>
-                <Link 
-                  to="/" 
+                <Link
+                  to="/"
+                  onClick={scrollToTop}
                   className="text-slate-500 dark:text-slate-400 hover:text-[#7C3AED] dark:hover:text-[#7C3AED] transition-colors inline-flex items-center gap-1 group"
                 >
                   <span>صفحه اصلی</span>
@@ -103,36 +53,41 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link 
-                  to="/explore" 
+                <Link
+                  to="/explore"
+                  onClick={scrollToTop}
                   className="text-slate-500 dark:text-slate-400 hover:text-[#7C3AED] dark:hover:text-[#7C3AED] transition-colors inline-flex items-center gap-1 group"
                 >
                   <span>کاوش پرامپت‌ها</span>
                   <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-all text-[#7C3AED]" />
                 </Link>
               </li>
+              {/* لینک‌شده به صفحه جست‌وجو (/search) */}
               <li>
-                <Link 
-                  to="/create" 
-                  className="text-slate-500 dark:text-slate-400 hover:text-[#7C3AED] dark:hover:text-[#7C3AED] transition-colors inline-flex items-center gap-1 group"
+                <Link
+                  to="/search"
+                  onClick={scrollToTop}
+                  className="text-slate-500 dark:text-slate-400 hover:text-[#7C3AED] dark:hover:text-[#7C3AED] transition-colors inline-flex items-center gap-1.5 group"
                 >
-                  <span>ثبت پرامپت جدید</span>
+                  <Search className="w-3.5 h-3.5 text-[#7C3AED]" />
+                  <span>جست‌وجوی پرامپت‌ها</span>
                   <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-all text-[#7C3AED]" />
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* ستون سوم: دسته‌بندی‌ها */}
-          <div className="space-y-3 sm:space-y-4 flex flex-col items-center xs:items-start">
+          {/* ستون دوم: دسته‌بندی‌ها */}
+          <div className="space-y-2.5 xs:space-y-3 sm:space-y-4 flex flex-col items-center xs:items-start">
             <h4 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-200 uppercase tracking-wider">
               دسته‌بندی‌ها
             </h4>
-            <ul className="space-y-2.5 text-xs sm:text-sm font-medium flex flex-col items-center xs:items-start">
+            <ul className="space-y-2 xs:space-y-2.5 text-xs sm:text-sm font-medium flex flex-col items-center xs:items-start">
               {categories.map((cat) => (
                 <li key={cat}>
                   <Link
                     to={`/explore?category=${encodeURIComponent(cat)}`}
+                    onClick={scrollToTop}
                     className="text-slate-500 dark:text-slate-400 hover:text-[#7C3AED] dark:hover:text-[#7C3AED] transition-colors"
                   >
                     {cat}
@@ -142,67 +97,76 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* ستون چهارم: شبکه‌های اجتماعی */}
-          <div className="space-y-3 sm:space-y-4 flex flex-col items-center xs:items-start">
+          {/* ستون سوم: ارتباط با ما (ایمیل، تلفن، تلگرام) */}
+          <div className="space-y-2.5 xs:space-y-3 sm:space-y-4 flex flex-col items-center xs:items-start">
             <h4 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-200 uppercase tracking-wider">
               ارتباط با ما
             </h4>
             <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
-              آخرین اخبار و کد تخفیف‌ها در شبکه‌های اجتماعی:
+              راه‌های ارتباطی و شبکه‌های اجتماعی:
             </p>
-            <div className="flex items-center justify-center xs:justify-start gap-2 pt-1">
-              
-              {/* آیکون GitHub */}
-              <a 
-                href="https://github.com" 
-                target="_blank" 
-                rel="noreferrer"
-                aria-label="GitHub"
-                className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-[#120E24] text-slate-600 dark:text-slate-300 hover:bg-[#7C3AED] hover:text-white dark:hover:bg-[#7C3AED] dark:hover:text-white transition-all flex items-center justify-center border border-slate-200/60 dark:border-[#7C3AED]/20 shadow-sm"
+            
+            <div className="flex items-center justify-center xs:justify-start gap-2 sm:gap-2.5 pt-1">
+              <a
+                href="mailto:promptify.admin@gmail.com"
+                aria-label="Email"
+                title="promptify.admin@gmail.com"
+                className="w-9 h-9 xs:w-10 xs:h-10 rounded-xl bg-slate-100 dark:bg-[#120E24] text-slate-600 dark:text-slate-300 hover:bg-[#7C3AED] hover:text-white dark:hover:bg-[#7C3AED] dark:hover:text-white transition-all flex items-center justify-center border border-slate-200/60 dark:border-[#7C3AED]/20 shadow-sm group active:scale-95"
               >
-                <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                </svg>
+                <Mail className="w-4 h-4 xs:w-5 xs:h-5 transition-colors" />
               </a>
 
-              {/* آیکون تلگرام */}
-              <a 
-                href="https://telegram.org" 
-                target="_blank" 
+              <a
+                href="tel:02191000000"
+                aria-label="Phone"
+                title="۰۲۱-۹۱۰۰OOOO"
+                className="w-9 h-9 xs:w-10 xs:h-10 rounded-xl bg-slate-100 dark:bg-[#120E24] text-slate-600 dark:text-slate-300 hover:bg-[#7C3AED] hover:text-white dark:hover:bg-[#7C3AED] dark:hover:text-white transition-all flex items-center justify-center border border-slate-200/60 dark:border-[#7C3AED]/20 shadow-sm group active:scale-95"
+              >
+                <Phone className="w-4 h-4 xs:w-5 xs:h-5 transition-colors" />
+              </a>
+
+              <a
+                href="https://t.me/Promptify_Admin"
+                target="_blank"
                 rel="noreferrer"
                 aria-label="Telegram"
-                className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-[#120E24] text-slate-600 dark:text-slate-300 hover:bg-[#7C3AED] hover:text-white dark:hover:bg-[#7C3AED] dark:hover:text-white transition-all flex items-center justify-center border border-slate-200/60 dark:border-[#7C3AED]/20 shadow-sm"
+                title="@Promptify_Admin"
+                className="w-9 h-9 xs:w-10 xs:h-10 rounded-xl bg-slate-100 dark:bg-[#120E24] text-slate-600 dark:text-slate-300 hover:bg-[#7C3AED] hover:text-white dark:hover:bg-[#7C3AED] dark:hover:text-white transition-all flex items-center justify-center border border-slate-200/60 dark:border-[#7C3AED]/20 shadow-sm group active:scale-95"
               >
-                <MessageCircle className="w-4 h-4" />
-              </a>
-
-              {/* آیکون X (Twitter) */}
-              <a 
-                href="https://x.com" 
-                target="_blank" 
-                rel="noreferrer"
-                aria-label="X"
-                className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-[#120E24] text-slate-600 dark:text-slate-300 hover:bg-[#7C3AED] hover:text-white dark:hover:bg-[#7C3AED] dark:hover:text-white transition-all flex items-center justify-center border border-slate-200/60 dark:border-[#7C3AED]/20 shadow-sm"
-              >
-                <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                <svg
+                  className="w-4 h-4 xs:w-5 xs:h-5 fill-slate-600 dark:fill-slate-300 group-hover:fill-white transition-colors"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.37-.49 1.02-.75 3.99-1.74 6.66-2.89 8.01-3.45 3.82-1.59 4.61-1.87 5.13-1.88.11 0 .37.03.54.17.14.12.18.28.2.45-.01.06.01.24 0 .38z" />
                 </svg>
               </a>
-
             </div>
+          </div>
+
+          {/* ستون چهارم (انتهای چپ): درباره برند */}
+          <div className="space-y-3 sm:space-y-4 flex flex-col items-center xs:items-start col-span-1 xs:col-span-2 md:col-span-1">
+            <div className="flex items-center gap-2">
+              <span className="text-lg xs:text-xl font-black text-slate-900 dark:text-white tracking-tight">
+                Promptify
+              </span>
+              <Sparkles className="w-4 h-4 text-[#7C3AED] shrink-0" />
+            </div>
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium max-w-sm text-center xs:text-right">
+              بازارچه تخصصی خرید و فروش پرامپت‌های هوش مصنوعی. بهترین دستورات کاربردی برای ChatGPT، Midjourney، Claude و DeepSeek.
+            </p>
           </div>
 
         </div>
 
-        {/* ========================= بخش کپی‌رایت و اسکرول ========================= */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-right">
-          <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+        {/* ========================= کپی‌رایت و بازگشت به بالا ========================= */}
+        <div className="pt-6 sm:pt-8 flex flex-col xs:flex-row items-center justify-between gap-4 text-center xs:text-right">
+          <p className="text-[11px] xs:text-xs font-semibold text-slate-500 dark:text-slate-400">
             © {new Date().getFullYear()} <span className="text-[#7C3AED] font-bold">Promptify</span> — تمامی حقوق برای پلتفرم بازارچه پرامپت محفوظ است.
           </p>
 
           <button
             onClick={scrollToTop}
-            className="flex items-center gap-2 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-[#7C3AED] dark:hover:text-[#7C3AED] transition-colors bg-slate-100 dark:bg-[#120E24] px-4 py-2 rounded-xl border border-slate-200/80 dark:border-[#7C3AED]/20 group shadow-sm"
+            className="flex items-center gap-1.5 sm:gap-2 text-[11px] xs:text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-[#7C3AED] dark:hover:text-[#7C3AED] transition-colors bg-slate-100 dark:bg-[#120E24] px-3.5 sm:px-4 py-2 rounded-xl border border-slate-200/80 dark:border-[#7C3AED]/20 group shadow-sm active:scale-95"
           >
             <span>بازگشت به بالا</span>
             <ArrowUp className="w-3.5 h-3.5 group-hover:-translate-y-1 transition-transform" />

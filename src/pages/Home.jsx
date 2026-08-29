@@ -113,15 +113,12 @@ export default function Home() {
         <div className="absolute top-10 left-1/2 -translate-x-1/2 w-60 xs:w-72 sm:w-[500px] md:w-[600px] h-60 xs:h-72 sm:h-[500px] md:h-[600px] bg-purple-500/10 dark:bg-purple-600/15 rounded-full blur-3xl pointer-events-none -z-0"></div>
 
         <div className="max-w-xl md:max-w-3xl lg:max-w-4xl xl:max-w-5xl mx-auto text-center space-y-4 xs:space-y-5 sm:space-y-6 relative z-10">
-          <div className="inline-flex items-center gap-1.5 xs:gap-2 bg-purple-100 dark:bg-purple-950/60 border border-purple-200 dark:border-purple-500/30 px-3 xs:px-4 py-1.5 rounded-full text-[10px] xs:text-xs text-[#7C3AED] dark:text-purple-300 font-bold backdrop-blur-md">
-            <Sparkles className="w-3.5 h-3.5 xs:w-4 xs:h-4 text-[#7C3AED]" />
-            <span>بازارچه اختصاصی پرامپت‌های هوش مصنوعی</span>
-          </div>
+          
 
           <h1 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl 2xl:text-7xl font-black leading-snug xs:leading-tight tracking-tight text-[#0F172A] dark:text-white">
-         
+         <span className='mb'>
             پرامپت حرفه‌ای برای هر ایده‌ای <br /> 
-
+</span>
 
             <span className="text-transparent  bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-500 dark:from-purple-400 dark:to-indigo-300">
               همین‌جا آماده است

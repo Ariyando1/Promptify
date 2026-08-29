@@ -1,6 +1,6 @@
 // src/pages/ContactUs.jsx
 import React, { useState } from 'react';
-import { Mail, Phone, MessageCircle, HelpCircle, Send, Check } from 'lucide-react';
+import { Mail, Phone, HelpCircle, Send, Check } from 'lucide-react';
 
 export default function ContactUs() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
@@ -22,7 +22,7 @@ export default function ContactUs() {
   return (
     <div className="min-h-screen bg-[#FAFAFC] dark:bg-[#090710] text-[#0F172A] dark:text-slate-100 dir-rtl font-sans py-6 sm:py-8 md:py-10 lg:py-12 xl:py-16 px-3 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-24 transition-colors duration-300">
       <div className="max-w-7xl mx-auto space-y-4 sm:space-y-6 lg:space-y-8">
-        
+
         {/* هدر */}
         <div className="bg-white dark:bg-[#130E2A] border border-slate-200/80 dark:border-purple-500/20 rounded-xl sm:rounded-2xl lg:rounded-3xl p-4 sm:p-6 lg:p-8 shadow-sm text-center space-y-1.5 sm:space-y-2 transition-all">
           <h1 className="text-base sm:text-xl md:text-2xl lg:text-3xl font-black text-[#0F172A] dark:text-white">ارتباط با پشتیبانی پرامپتیفای</h1>
@@ -30,21 +30,23 @@ export default function ContactUs() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8">
-          
+
           {/* اطلاعات تماس */}
           <div className="lg:col-span-4 space-y-4">
             <div className="bg-white dark:bg-[#130E2A] border border-slate-200/80 dark:border-purple-500/20 rounded-xl sm:rounded-2xl lg:rounded-3xl p-4 sm:p-5 lg:p-6 shadow-sm space-y-4 text-xs sm:text-sm transition-all">
-              
+
+              {/* ایمیل پشتیبانی */}
               <div className="flex items-center gap-3">
                 <div className="p-2.5 sm:p-3 bg-purple-50 dark:bg-purple-950/40 text-[#7C3AED] dark:text-purple-400 rounded-xl border border-purple-100 dark:border-purple-800/30 shrink-0">
                   <Mail className="w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="text-[#64748B] dark:text-slate-400 text-[11px] sm:text-xs">ایمیل پشتیبانی</p>
-                  <p className="font-bold text-[#0F172A] dark:text-slate-200 dir-ltr text-right truncate">support@promptify.ir</p>
+                  <p className="font-bold text-[#0F172A] dark:text-slate-200 dir-ltr text-right truncate">promptify.admin@Gmail.com</p>
                 </div>
               </div>
 
+              {/* شماره تماس */}
               <div className="flex items-center gap-3 border-t border-slate-100 dark:border-purple-500/10 pt-3.5">
                 <div className="p-2.5 sm:p-3 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 rounded-xl border border-emerald-100 dark:border-emerald-800/30 shrink-0">
                   <Phone className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -55,13 +57,23 @@ export default function ContactUs() {
                 </div>
               </div>
 
+              {/* پشتیبانی تلگرام */}
               <div className="flex items-center gap-3 border-t border-slate-100 dark:border-purple-500/10 pt-3.5">
-                <div className="p-2.5 sm:p-3 bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 rounded-xl border border-blue-100 dark:border-blue-800/30 shrink-0">
-                  <MessageCircle className="w-5 h-5 sm:w-6 sm:h-6" />
+                <div className="p-2.5 sm:p-3 bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 rounded-xl border border-blue-100 dark:border-blue-800/30 shrink-0 flex items-center justify-center">
+                  <svg className="w-5 h-5 sm:w-6 sm:h-6 fill-current" viewBox="0 0 24 24">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.37-.49 1.02-.75 3.99-1.74 6.66-2.89 8.01-3.45 3.82-1.59 4.61-1.87 5.13-1.88.11 0 .37.03.54.17.14.12.18.28.2.45-.01.06.01.24 0 .38z"/>
+                  </svg>
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="text-[#64748B] dark:text-slate-400 text-[11px] sm:text-xs">پشتیبانی تلگرام</p>
-                  <p className="font-bold text-[#0F172A] dark:text-slate-200 dir-ltr text-right truncate">@Promptify_Support</p>
+                  <a 
+                    href="https://t.me/Promptify_Admin" 
+                    target="_blank" 
+                    rel="noreferrer"
+                    className="font-bold text-[#0F172A] dark:text-slate-200 hover:text-[#7C3AED] dark:hover:text-purple-400 transition-colors dir-ltr text-right truncate block"
+                  >
+                    @Promptify_Admin
+                  </a>
                 </div>
               </div>
 
@@ -71,7 +83,7 @@ export default function ContactUs() {
           {/* فرم ارسال پیام */}
           <div className="lg:col-span-8 bg-white dark:bg-[#130E2A] border border-slate-200/80 dark:border-purple-500/20 rounded-xl sm:rounded-2xl lg:rounded-3xl p-4 sm:p-6 lg:p-8 shadow-sm space-y-4 transition-all">
             <h3 className="text-sm sm:text-base lg:text-lg font-bold text-[#0F172A] dark:text-white">ارسال پیام مستقیم</h3>
-            
+
             {submitted && (
               <div className="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/30 text-emerald-600 dark:text-emerald-400 p-3 sm:p-4 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2">
                 <Check className="w-4 h-4 shrink-0" />

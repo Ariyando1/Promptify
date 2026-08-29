@@ -45,3 +45,14 @@ if (!MONGO_URI) {
 // Server Start
 const PORT = process.env.PORT || 5500;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+
+// در فایل server.js یا app.js
+
+const path = require('path');
+const settingsRoutes = require('./routes/settingsRoutes');
+
+// سرو کردن پوشه فایل‌های آپلود شده (برای دسترسی فرانت به عکس لوگو)
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+
+// مسیرهای API تنظیمات
+app.use('/api', settingsRoutes);

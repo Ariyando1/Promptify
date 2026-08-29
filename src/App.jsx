@@ -10,7 +10,7 @@ import AuthModal from './components/AuthModal';
 import MobileBottomNav from './components/MobileBottomNav';
 import Footer from './components/Footer';
 import Logo from './components/logo';
-
+import AdminSettings from './pages/AdminSettings';
 
 
 
@@ -198,6 +198,7 @@ export default function App() {
                 <Route path="/seller/*" element={<SellerPanel />} />
                 <Route path="/profile/*" element={<Profile />} />
                 <Route path="/contact" element={<ContactUs />} />
+                <Route path="/admin/settings" element={<AdminSettings />} />
               </Routes>
             </main>
           </div>
