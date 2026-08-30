@@ -1,9 +1,9 @@
 // src/pages/Home.jsx
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   Search, Sparkles, MessageSquare, Image as ImageIcon, Code, Zap,
-  Eye, TrendingUp, X, CheckCircle2, BarChart3, ChevronLeft, SlidersHorizontal, ArrowUpDown,
+  Eye, TrendingUp, X, CheckCircle2, BarChart3, SlidersHorizontal, ArrowUpDown,
   ChevronDown, ChevronUp, Briefcase, Video, Music, GraduationCap, Languages, Bot
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -21,18 +21,25 @@ export default function Home() {
   const [sortBy, setSortBy] = useState('popular'); // popular | rating | price
   const [selectedPreview, setSelectedPreview] = useState(null);
 
-  // State جدید برای باز و بسته شدن دسته‌بندی‌ها
+  // State برای باز و بسته شدن دسته‌بندی‌ها
   const [showAllCategories, setShowAllCategories] = useState(false);
 
-  // ۵ دسته اولیه + دسته‌های جدید اضافه شده
+  // بستن مودال با دکمه Escape
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setSelectedPreview(null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  // دسته‌بندی‌ها
   const categories = [
     { id: 'writing', name: 'نوشتن و محتوا', desc: 'مقالات، بلاگ و متن', icon: MessageSquare, href: '/search?category=writing' },
     { id: 'coding', name: 'کدنویسی و توسعه', desc: 'تولید کد، دیباگ و معماری', icon: Code, href: '/search?category=coding' },
     { id: 'marketing', name: 'بازاریابی و فروش', desc: 'کمپین، ایده و استراتژی', icon: Zap, href: '/search?category=marketing' },
     { id: 'image', name: 'طراحی و تصویر', desc: 'Midjourney و گرافیک', icon: ImageIcon, href: '/search?category=image' },
     { id: 'data', name: 'تحلیل داده', desc: 'گزارش‌گیری و فرمول‌نویسی', icon: BarChart3, href: '/search?category=data' },
-    
-    // دسته‌بندی‌های جدید (با کلیک روی دکمه نمایش داده می‌شوند)
     { id: 'business', name: 'کسب‌وکار و مدیریت', desc: 'بزینس پلن و ایمیل کاری', icon: Briefcase, href: '/search?category=business' },
     { id: 'video', name: 'ویدیو و انیمیشن', desc: 'Sora، Runway و سناریو', icon: Video, href: '/search?category=video' },
     { id: 'audio', name: 'موسیقی و صدا', desc: 'Suno، ترانه‌سرایی و پادکست', icon: Music, href: '/search?category=audio' },
@@ -42,7 +49,6 @@ export default function Home() {
     { id: 'productivity', name: 'توسعه فردی', desc: 'برنامه‌ریزی و بهره‌وری', icon: Sparkles, href: '/search?category=productivity' },
   ];
 
-  // محاسبه دسته‌بندی‌های قابل نمایش (۵ تای اول یا همه)
   const visibleCategories = showAllCategories ? categories : categories.slice(0, 5);
 
   const featuredPrompts = [
@@ -94,15 +100,16 @@ export default function Home() {
       description: 'خلق کامپوننت‌های مدرن، کاملاً Responsive و کلین‌کد برای سیستم‌های دیزاین',
       outputPreview: {
         type: 'code',
-        content: `export function Button({ children }) {\n  return (\n    <button className="bg-[#7C3AED] text-white font-bold py-2 px-4 rounded-xl">\n      {children}\n    </button>\n  );\n}`,
+        content: `export function Button({ children }) {\n  return (\n    <button className="bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-bold py-2 px-4 rounded-xl shadow-md transition-all">\n      {children}\n    </button>\n  );\n}`,
       }
     },
   ];
 
-  // محاسبه هوشمند و آنی فیلترها
+  // محاسبه هوشمند فیلترها
   const filteredPrompts = useMemo(() => {
     return featuredPrompts.filter((prompt) => {
-      const matchesSearch = prompt.title.includes(searchTerm) || prompt.description.includes(searchTerm);
+      const matchesSearch = prompt.title.toLowerCase().includes(searchTerm.toLowerCase()) || 
+                            prompt.description.toLowerCase().includes(searchTerm.toLowerCase());
       const matchesType = activeType === 'all' || prompt.type === activeType;
       const matchesModel = selectedModel === 'همه' || prompt.model === selectedModel;
       const matchesPrice = priceType === 'all' ? true : priceType === 'free' ? prompt.isFree : !prompt.isFree;
@@ -122,18 +129,23 @@ export default function Home() {
     });
   };
 
+  const handleSearchSubmit = (e) => {
+    e.preventDefault();
+    if (searchTerm.trim()) {
+      navigate(`/search?q=${encodeURIComponent(searchTerm.trim())}`);
+    }
+  };
+
   return (
     <div dir="rtl" className="min-h-screen bg-[#FAFAFC] dark:bg-[#090710] text-[#0F172A] dark:text-slate-100 font-sans pb-16 transition-colors duration-300 overflow-x-hidden">
 
-      {/* Hero Section با نوار جستجوی فعال */}
+      {/* Hero Section */}
       <section className="pt-6 xs:pt-8 sm:pt-12 md:pt-16 pb-10 sm:pb-16 lg:pb-20 px-3 xs:px-4 sm:px-6 lg:px-8 xl:px-12 relative overflow-hidden">
         <div className="absolute top-10 left-1/2 -translate-x-1/2 w-60 xs:w-72 sm:w-[500px] md:w-[600px] h-60 xs:h-72 sm:h-[500px] md:h-[600px] bg-purple-500/10 dark:bg-purple-600/15 rounded-full blur-3xl pointer-events-none -z-0"></div>
 
         <div className="max-w-xl md:max-w-3xl lg:max-w-4xl xl:max-w-5xl mx-auto text-center space-y-4 xs:space-y-5 sm:space-y-6 relative z-10">
           <h1 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl 2xl:text-7xl font-black leading-snug xs:leading-tight tracking-tight text-[#0F172A] dark:text-white">
-            <span className='mb'>
-              پرامپت حرفه‌ای برای هر ایده‌ای <br /> 
-            </span>
+            <span>پرامپت حرفه‌ای برای هر ایده‌ای</span> <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-500 dark:from-purple-400 dark:to-indigo-300">
               همین‌جا آماده است
             </span>
@@ -143,9 +155,9 @@ export default function Home() {
             مجموعه کامل پرامپت‌های تست‌شده برای ChatGPT ،Claude ،Midjourney و سایر ابزارها.
           </p>
 
-          {/* باکس جستجوی زنده متصل به فیلترها */}
-          <div className="max-w-md xs:max-w-lg sm:max-w-xl md:max-w-2xl mx-auto pt-2 xs:pt-3">
-            <div className="bg-white dark:bg-[#130E2A] border border-slate-200/90 dark:border-purple-500/30 rounded-2xl p-1.5 xs:p-2 sm:p-2.5 flex items-center justify-between shadow-xl shadow-purple-900/5 focus-within:border-[#7C3AED] transition-all">
+          {/* فرم جستجو با دکمه کامپکت در موبایل */}
+          <form onSubmit={handleSearchSubmit} className="max-w-md xs:max-w-lg sm:max-w-xl md:max-w-2xl mx-auto pt-2 xs:pt-3">
+            <div className="bg-white dark:bg-[#130E2A] border border-slate-200/90 dark:border-purple-500/30 rounded-2xl p-1.5 xs:p-2 flex items-center justify-between shadow-xl shadow-purple-900/5 focus-within:border-[#7C3AED] transition-all">
               <div className="flex items-center gap-2 sm:gap-3 w-full px-2">
                 <Search className="w-4 h-4 xs:w-5 xs:h-5 text-slate-400 shrink-0" />
                 <input
@@ -156,11 +168,16 @@ export default function Home() {
                   className="w-full bg-transparent text-slate-800 dark:text-white placeholder-slate-400 text-xs sm:text-sm focus:outline-none font-medium"
                 />
               </div>
-              <button className="bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-xs sm:text-sm font-bold px-3.5 xs:px-5 sm:px-7 py-2 xs:py-2.5 sm:py-3 rounded-xl shrink-0 transition-colors shadow-md shadow-purple-500/20">
+              
+              {/* اصلاح پدینگ و عرض دکمه جهت جلوگیری از بزرگ شدن در موبایل */}
+              <button 
+                type="submit"
+                className="bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-xs sm:text-sm font-bold px-3 sm:px-6 py-2 sm:py-2.5 rounded-xl shrink-0 transition-colors shadow-md shadow-purple-500/20 active:scale-95 whitespace-nowrap"
+              >
                 جستجو
               </button>
             </div>
-          </div>
+          </form>
         </div>
       </section>
 
@@ -172,7 +189,7 @@ export default function Home() {
           </h2>
           <button 
             onClick={() => setShowAllCategories(!showAllCategories)} 
-            className="text-[11px] xs:text-xs text-[#7C3AED] dark:text-purple-400 hover:underline font-bold flex items-center gap-1 cursor-pointer"
+            className="text-[11px] xs:text-xs text-[#7C3AED] dark:text-purple-400 hover:underline font-bold flex items-center gap-1 cursor-pointer select-none"
           >
             <span>{showAllCategories ? 'نمایش کمتر' : 'مشاهده دیگر دسته‌بندی‌ها'}</span>
             {showAllCategories ? (
@@ -209,10 +226,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* بخش اصلی پرامپت‌ها همراه با فیلترهای تلفیقی فوق‌العاده */}
+      {/* بخش پرامپت‌ها و فیلترها */}
       <section className="max-w-full sm:max-w-2xl md:max-w-4xl lg:max-w-6xl xl:max-w-7xl mx-auto px-3 xs:px-4 sm:px-6 lg:px-8 xl:px-12 mt-10 xs:mt-12 sm:mt-16 space-y-5">
         
-        {/* هدر بخش و نوار ابزار فیلترها */}
+        {/* نوار ابزار فیلترها */}
         <div className="flex flex-col gap-4 border-b border-slate-200 dark:border-purple-500/20 pb-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
@@ -236,7 +253,7 @@ export default function Home() {
                 <button
                   key={tab.id}
                   onClick={() => setActiveType(tab.id)}
-                  className={`px-3 py-1.5 rounded-lg transition-all shrink-0 ${
+                  className={`px-3 py-1.5 rounded-lg transition-all shrink-0 select-none ${
                     activeType === tab.id
                       ? 'bg-white dark:bg-[#7C3AED] text-[#7C3AED] dark:text-white shadow-sm font-bold'
                       : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
@@ -248,10 +265,10 @@ export default function Home() {
             </div>
           </div>
 
-          {/* فیلترهای تکمیلی (مدل، قیمت و مرتب‌سازی) در یک سطر */}
+          {/* فیلترهای تکمیلی */}
           <div className="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs">
             <div className="flex flex-wrap items-center gap-2">
-              {/* فیلتر مدل AI */}
+              {/* فیلتر مدل */}
               <div className="flex items-center gap-1.5 bg-white dark:bg-[#130E2A] px-3 py-1.5 rounded-xl border border-slate-200 dark:border-purple-500/20">
                 <SlidersHorizontal className="w-3.5 h-3.5 text-[#7C3AED]" />
                 <span className="text-slate-500 dark:text-slate-400">مدل:</span>
@@ -267,7 +284,7 @@ export default function Home() {
                 </select>
               </div>
 
-              {/* فیلتر نوع قیمت */}
+              {/* فیلتر قیمت */}
               <div className="flex items-center gap-1 bg-white dark:bg-[#130E2A] p-1 rounded-xl border border-slate-200 dark:border-purple-500/20">
                 {[
                   { id: 'all', label: 'همه' },
@@ -277,7 +294,7 @@ export default function Home() {
                   <button
                     key={item.id}
                     onClick={() => setPriceType(item.id)}
-                    className={`px-2.5 py-1 rounded-lg transition-all ${
+                    className={`px-2.5 py-1 rounded-lg transition-all select-none ${
                       priceType === item.id
                         ? 'bg-purple-100 dark:bg-purple-900/40 text-[#7C3AED] dark:text-purple-300 font-bold'
                         : 'text-slate-500 dark:text-slate-400'
@@ -314,7 +331,7 @@ export default function Home() {
                 <PromptCard prompt={prompt} />
                 <button
                   onClick={() => setSelectedPreview(prompt)}
-                  className="absolute top-3 left-3 bg-slate-900/80 hover:bg-[#7C3AED] text-white text-[10px] xs:text-xs font-bold px-2.5 xs:px-3 py-1 xs:py-1.5 rounded-lg backdrop-blur-md transition-all flex items-center gap-1 xs:gap-1.5 shadow-md z-10 border border-white/10"
+                  className="absolute top-3 left-3 bg-slate-900/80 hover:bg-[#7C3AED] text-white text-[10px] xs:text-xs font-bold px-2.5 xs:px-3 py-1 xs:py-1.5 rounded-lg backdrop-blur-md transition-all flex items-center gap-1 xs:gap-1.5 shadow-md z-10 border border-white/10 active:scale-95"
                 >
                   <Eye className="w-3.5 h-3.5" />
                   <span>دمو</span>
@@ -340,7 +357,7 @@ export default function Home() {
           </div>
           <Link
             to="/seller"
-            className="w-full sm:w-auto bg-[#7C3AED] hover:bg-[#6D28D9] active:scale-95 text-white font-bold px-6 xs:px-7 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm transition-all shrink-0 shadow-lg shadow-purple-500/25 text-center"
+            className="w-full sm:w-auto bg-[#7C3AED] hover:bg-[#6D28D9] active:scale-95 text-white font-bold px-5 py-2.5 sm:px-7 sm:py-3 rounded-xl text-xs sm:text-sm transition-all shrink-0 shadow-lg shadow-purple-500/25 text-center"
           >
             شروع فروشندگی
           </Link>
@@ -349,9 +366,14 @@ export default function Home() {
 
       {/* مودال پیش‌نمایش خروجی */}
       {selectedPreview && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 xs:p-4 bg-slate-950/60 backdrop-blur-sm transition-opacity">
-          <div className="bg-white dark:bg-[#130E2A] border border-slate-200 dark:border-purple-500/30 rounded-2xl sm:rounded-3xl max-w-sm xs:max-w-md sm:max-w-lg w-full p-4 xs:p-5 sm:p-6 shadow-2xl relative space-y-3 xs:space-y-4 max-h-[85vh] xs:max-h-[90vh] overflow-y-auto">
-
+        <div 
+          onClick={() => setSelectedPreview(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 xs:p-4 bg-slate-950/60 backdrop-blur-sm transition-opacity"
+        >
+          <div 
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white dark:bg-[#130E2A] border border-slate-200 dark:border-purple-500/30 rounded-2xl sm:rounded-3xl max-w-sm xs:max-w-md sm:max-w-lg w-full p-4 xs:p-5 sm:p-6 shadow-2xl relative space-y-3 xs:space-y-4 max-h-[85vh] xs:max-h-[90vh] overflow-y-auto"
+          >
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-purple-500/20 pb-3">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-500" />

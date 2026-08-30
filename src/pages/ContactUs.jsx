@@ -1,16 +1,45 @@
 // src/pages/ContactUs.jsx
 import React, { useState } from 'react';
-import { Mail, Phone, HelpCircle, Send, Check } from 'lucide-react';
+import { Mail, Phone, HelpCircle, Send, Check, Loader2, AlertCircle } from 'lucide-react';
+
+// لینک Web App گوگل اسکریپت
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwluh-ZqxGGTnhnuYeBr0YL3Xa2OI5P7LY8mJsQ3kmK8kIbAUQ40Ezw9L4L8KbDTI02ag/exec';
 
 export default function ContactUs() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-  const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState({ type: null, message: '' });
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 3000);
-    setFormData({ name: '', email: '', message: '' });
+    setLoading(true);
+    setStatus({ type: null, message: '' });
+
+    try {
+      await fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+
+      setStatus({
+        type: 'success',
+        message: 'پیام شما با موفقیت ثبت شد. به‌زودی با شما تماس می‌گیریم.',
+      });
+      setFormData({ name: '', email: '', message: '' });
+    } catch (error) {
+      console.error('Error submitting form:', error);
+      setStatus({
+        type: 'error',
+        message: 'خطایی در ارسال پیام رخ داد. لطفاً مجدداً تلاش کنید.',
+      });
+    } finally {
+      setLoading(false);
+      setTimeout(() => setStatus({ type: null, message: '' }), 5000);
+    }
   };
 
   const faqs = [
@@ -25,8 +54,8 @@ export default function ContactUs() {
 
         {/* هدر */}
         <div className="bg-white dark:bg-[#130E2A] border border-slate-200/80 dark:border-purple-500/20 rounded-xl sm:rounded-2xl lg:rounded-3xl p-4 sm:p-6 lg:p-8 shadow-sm text-center space-y-1.5 sm:space-y-2 transition-all">
-          <h1 className="text-base sm:text-xl md:text-2xl lg:text-3xl font-black text-[#0F172A] dark:text-white">ارتباط با پشتیبانی پرامپتیفای</h1>
-          <p className="text-xs sm:text-sm lg:text-base text-[#64748B] dark:text-slate-400">سوال، پیشنهاد یا مشکلی دارید؟ تیم پشتیبانی ما همراه شماست.</p>
+          <h1 className="text-base sm:text-xl md:text-2xl lg:text-3xl font-black text-[#0F172A] dark:text-white">ارتباط با تیم پرامپتیفای</h1>
+          <p className="text-xs sm:text-sm lg:text-base text-[#64748B] dark:text-slate-400">سوال یا پیشنهادی دارید؟ تیم پشتیبانی ما همراه شماست.</p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8">
@@ -43,17 +72,6 @@ export default function ContactUs() {
                 <div className="min-w-0 flex-1">
                   <p className="text-[#64748B] dark:text-slate-400 text-[11px] sm:text-xs">ایمیل پشتیبانی</p>
                   <p className="font-bold text-[#0F172A] dark:text-slate-200 dir-ltr text-right truncate">promptify.admin@Gmail.com</p>
-                </div>
-              </div>
-
-              {/* شماره تماس */}
-              <div className="flex items-center gap-3 border-t border-slate-100 dark:border-purple-500/10 pt-3.5">
-                <div className="p-2.5 sm:p-3 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 rounded-xl border border-emerald-100 dark:border-emerald-800/30 shrink-0">
-                  <Phone className="w-5 h-5 sm:w-6 sm:h-6" />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <p className="text-[#64748B] dark:text-slate-400 text-[11px] sm:text-xs">شماره تماس</p>
-                  <p className="font-bold text-[#0F172A] dark:text-slate-200 dir-ltr text-right truncate">۰۲۱-۹۱۰۰OOOO</p>
                 </div>
               </div>
 
@@ -84,10 +102,19 @@ export default function ContactUs() {
           <div className="lg:col-span-8 bg-white dark:bg-[#130E2A] border border-slate-200/80 dark:border-purple-500/20 rounded-xl sm:rounded-2xl lg:rounded-3xl p-4 sm:p-6 lg:p-8 shadow-sm space-y-4 transition-all">
             <h3 className="text-sm sm:text-base lg:text-lg font-bold text-[#0F172A] dark:text-white">ارسال پیام مستقیم</h3>
 
-            {submitted && (
+            {/* پیغام موفقیت */}
+            {status.type === 'success' && (
               <div className="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/30 text-emerald-600 dark:text-emerald-400 p-3 sm:p-4 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2">
                 <Check className="w-4 h-4 shrink-0" />
-                <span>پیام شما با موفقیت ثبت شد. به‌زودی با شما تماس می‌گیریم.</span>
+                <span>{status.message}</span>
+              </div>
+            )}
+
+            {/* پیغام خطا */}
+            {status.type === 'error' && (
+              <div className="bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/30 text-rose-600 dark:text-rose-400 p-3 sm:p-4 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2">
+                <AlertCircle className="w-4 h-4 shrink-0" />
+                <span>{status.message}</span>
               </div>
             )}
 
@@ -128,10 +155,20 @@ export default function ContactUs() {
 
               <button
                 type="submit"
-                className="bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-bold px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm transition-all shadow-md shadow-purple-500/10 flex items-center justify-center gap-2 active:scale-95"
+                disabled={loading}
+                className="bg-[#7C3AED] hover:bg-[#6D28D9] disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm transition-all shadow-md shadow-purple-500/10 flex items-center justify-center gap-2 active:scale-95"
               >
-                <Send className="w-4 h-4" />
-                <span>ارسال پیام</span>
+                {loading ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>در حال ارسال...</span>
+                  </>
+                ) : (
+                  <>
+                    <Send className="w-4 h-4" />
+                    <span>ارسال پیام</span>
+                  </>
+                )}
               </button>
             </form>
           </div>
