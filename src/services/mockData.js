@@ -1,3 +1,6 @@
+import figureImage from '../assets/figure.jpg';
+import biometricImage from '../assets/biometric.jpg';
+
 export const dummyCategories = [
   { id: 'all', label: 'همه' },
   { id: 'ChatGPT', label: 'ChatGPT' },
@@ -9,110 +12,101 @@ export const dummyCategories = [
 export const dummyPrompts = [
   {
     id: '1',
-    title: 'پرامپت طراحی پرتره سینمایی با نورپردازی دراماتیک',
-    description: 'خروجی‌های بسیار رئال و حرفه‌ای برای عکاسی پرتره و کانسپت آرت سینمایی.',
+    title: 'پرامپت تبدیل عکس شخصی به اکشن فیگور و عروسک ۳ بعدی',
+    description: 'تبدیل دقیق چهره، استایل و لباس افراد در عکس به اکشن فیگور لاکچری و مینیاتوری ۳ بعدی روی پایه آکریلیک.',
     category: 'Midjourney',
-    price: 65000,
-    sampleOutput: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&auto=format&fit=crop',
-    sellerName: 'آرش رضایی',
-    rating: 4.8,
-    salesCount: 14,
-    content: 'A high detailed portrait of a cyberpunk character, dramatic cinematic lighting, photorealistic, 8k resolution, shot on 35mm lens --ar 16:9 --v 6.0'
+    model: 'Midjourney',
+    type: 'image',
+    price: 0,
+    isFree: true,
+    rating: 4.9,
+    salesCount: 142,
+    sellerName: 'آریا دیزاین',
+    sampleOutput: figureImage,
+    tags: ['اکشن فیگور', 'Midjourney', 'تبدیل عکس', '3D', 'فیگور'],
+    outputPreview: {
+      type: 'image',
+      content: figureImage,
+    },
+    content: `Using the uploaded photograph as the sole visual reference, create an atmospheric professional product photograph featuring an exclusive miniature collectible figurine based on the person or people in the reference image.
+IMPORTANT — IDENTITY & REFERENCE: Accurately preserve the individual facial identity and recognizable features of every person in the uploaded photo. Keep the original face shape, facial proportions, eyes, eyebrows, nose, lips, cheeks, chin, jawline, skin tone, hairstyle, hair color, age, and overall appearance faithful to the reference.
+For a single woman, single man, or couple, apply the same transformation to each person individually. If the reference contains two people, preserve both identities separately and maintain their original relationship, pose, positioning, height difference, and interaction
+Transform the person or people into adorable high-end collectible 3D art dolls, inspired by luxury designer toys and premium animatedfilm aesthetics.The dolls should have a charming stylized appearance with:
+an oversized head,approximately 60–70% of the character’s total height
+a small, delicate, slender body
+elongated thin legs
+large expressive eyes with realistic glossy catchlights
+a small refined nose
+a gentle, charming smile that remains consistent with the original expression
+slightly enlarged soft cheeks with subtle cute dimples
+whimsical storybook-inspired proportions
+CLOTHING — STRICTLY FOLLOW THE REFERENCE: Do not redesign, replace, simplify, or invent the clothing.
+Reproduce the exact outfit shown in the uploaded reference photo, including its style, colors, fabric appearance, patterns, neckline, sleeves or straps, length, shoes, accessories, jewelry, bags, and every other visible clothing detail
+The miniature doll must be wearing the same clothing as the original person, recreated in miniature with extremely detailed premium craftsmanship.If there are two people, accurately reproduce the clothing of both individuals from the reference photo.
+Preserve the original hairstyle and recreate it as a miniature collectible doll hairstyle, including its exact overall shape, length, curls, parting, volume, hair color, and visible accessories. Do not add bows, dresses, shoes, jewelry, or accessories that are not present in the reference
+Place the miniature figurine on an elegant transparent round acrylic display stand, gently held by a realistic human hand visible in the frame.
+The figurine must look like a rare, handcrafted, limited-edition designer collectible, not a cheap mass-produced plastic toy.
+Use a narrow depth of field,warm soft lighting,a cozy minimalist gallery or elegant indoor environment,cinematic background blur, realistic macro photography,natural hand proportions and scale, and subtle reflections on the transparent acrylic base.
+The image should visually communicate the tiny scale of the collectible figure, while maintaining realistic photographic depth and believable materials.
+Create the final image as a professional luxury advertising photograph of an exclusive collectible art toy — realistic, charming, sophisticated, emotionally warm,and highly detailed
+Premium materials, refinedcraftsmanship, realistic miniature clothing,subtle surface imperfections,delicate shadows,realistic reflections,cinematic warmth,macro photography, photorealistic rendering
+Aspect ratio: 9:16 vertical.
+Negative Prompt:blurred facial details,loss of facial identity,altered facial proportions, different person, generic face, distorted face,exaggerated smile, incorrect anatomy, deformed body,malformed hands,extra fingers, missing fingers, fused fingers, unnatural human hand,deformed wrist, incorrect hand anatomy, incorrect body proportions,distorted clothing,redesigned clothing, different outfit, invented accessories, missing clothing details, blurry details, low resolution, overexposure, harsh unnatural lighting, extreme shadows, plastic looking cheap toy, glossy cheap plastic, artificial CGI appearance, low-detail textures, text, captions,logos,watermark, signature`
   },
   {
     id: '2',
-    title: 'دستیار حرفه‌ای بازنویسی و سئو مقالات فارسی',
-    description: 'تولید محتوای متنی با لحن کاملاً انسانی، رعایت اصول سئو و بدون لحن ترجمه‌ای.',
-    category: 'ChatGPT',
+    title: 'پرامپت ساخت عکس پرسنلی رسمی ۳x۴ با حفظ هویت کامل چهره',
+    description: 'اصلاح زاویه نگاه، تنظیم پوشش رسمی (کت و شلوار یا مقنعه) و ایجاد نورپردازی استودیویی پرسنلی با پس‌زمینه سفید.',
+    category: 'Midjourney',
+    model: 'Midjourney',
+    type: 'image',
     price: 0,
-    sampleOutput: null,
-    sellerName: 'سارا کاظمی',
-    rating: 4.9,
-    salesCount: 82,
-    content: 'شما یک متخصص سئو و نویسنده ارشد محتوا هستید. متن زیر را بازنویسی کنید به طوری که لحن آن کاملاً طبیعی، روان و جذاب باشد و عبارات کلیدی اصلی در آن رعایت شود...'
+    isFree: true,
+    rating: 4.8,
+    salesCount: 89,
+    sellerName: 'سئو پرو',
+    sampleOutput: biometricImage,
+    tags: ['عکس پرسنلی', 'پاسپورت', 'Midjourney', 'عکس ۳x۴', 'استودیو'],
+    outputPreview: {
+      type: 'image',
+      content: biometricImage,
+    },
+    content: `Generate a professional biometric 3×4 identification portrait from the uploaded reference image. Keep the person’s identity and distinctive facial features fully recognizable while correcting the pose into a centered, level, straight-on head-and-shoulders view. The face should appear naturally balanced, both eyes aligned, and the subject must look directly into the camera.
+
+Official styling:
+- Male subject: plain dark formal suit jacket with a clean white collared shirt.
+- Female subject: simple black maghnaeh or official hijab that fully covers the hair and neck.
+
+Expression and visibility:
+Use a neutral expression with the mouth closed, no smile, and both eyes fully open and unobstructed.
+
+Studio setup:
+Use soft, flat, evenly distributed high-key lighting with no visible shadows. Place the subject against a completely solid pure-white background.
+
+Corrections:
+Level any head tilt, correct camera and perspective distortion, remove eyeglasses, center the face, and tidy temporary skin imperfections while preserving natural texture, age, and identity.
+
+Final output:
+Hyper-realistic official photo, sharp focus, natural unfiltered appearance, high-resolution 8K detail, portrait 3:4 aspect ratio, no text, no watermark, and no decorative elements.`
   },
   {
     id: '3',
-    title: 'پرامپت تحلیل داده و ساخت داشبورد مدیریتی',
-    description: 'تحلیل داده‌های اکسل و CSV و تبدیل آن‌ها به گزارش‌های تحلیلی استاندارد.',
+    title: 'پکیج پرامپت‌های توسعه کامپوننت React و Tailwind CSS',
+    description: 'خلق کامپوننت‌های مدرن، کاملاً Responsive و کلین‌کد برای سیستم‌های دیزاین و دیباگ هوشمند کدهای ریئکت.',
     category: 'Claude',
-    price: 45000,
-    sampleOutput: null,
-    sellerName: 'مهدی امیری',
-    rating: 4.6,
-    salesCount: 5,
-    content: 'You are an expert Data Analyst. I will provide a CSV dataset. Analyze key metrics, identify trends, detect anomalies, and format the response into a structured executive dashboard.'
-  },
-  {
-    id: '4',
-    title: 'طراحی لوگوی مینیمال و وکتوری برند تجاری',
-    description: 'ساخت لوگوهای مدرن، تخت و مینیمال برای استارتاپ‌ها و کسب‌وکارها.',
-    category: 'Midjourney',
-    price: 50000,
-    sampleOutput: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=500&auto=format&fit=crop',
-    sellerName: 'رضا علوی',
-    rating: 4.7,
-    salesCount: 29,
-    content: 'Minimalist flat vector logo of a Tech Startup, modern geometry, clean lines, white background, vector style, graphic design --no shadows shading photo --v 6.0'
-  },
-  {
-    id: '5',
-    title: 'معمار کد React و Node.js برای دیباگ و Refactor',
-    description: 'بررسی هوشمند کد، کشف باگ‌های امنیتی و بهینه‌سازی Performance کامپوننت‌ها.',
-    category: 'ChatGPT',
-    price: 35000,
-    sampleOutput: null,
-    sellerName: 'امیرحسین',
-    rating: 5.0,
-    salesCount: 41,
-    content: 'Act as a Senior Full-Stack Developer specialized in React.js and Node.js. Review the following snippet for memory leaks, performance bottlenecks, and security flaws...'
-  },
-  {
-    id: '6',
-    title: 'پرامپت خلق کاراکتر ۳ بعدی به سبک پپکسار',
-    description: 'طراحی شخصیت‌های انیمیشنی دوست‌داشتنی با جزئیات بالا و متریال ۳ بعدی.',
-    category: 'DALL-E',
-    price: 40000,
-    sampleOutput: 'https://images.unsplash.com/photo-1563089145-599997674d42?w=500&auto=format&fit=crop',
-    sellerName: 'نیلوفر طاهری',
-    rating: 4.9,
-    salesCount: 19,
-    content: 'A cute 3D character of a young scientist holding a glowing flask, Pixar animation style, soft lighting, octane render, vibrant colors, clean background.'
-  },
-  {
-    id: '7',
-    title: 'نویسنده سناریو و استوری‌بورد برای ویدیوهای یوتیوب',
-    description: 'تولید اسکریپت کامل ویدیو همراه با قلاب ابتدایی (Hook) و بهینه‌سازی تعامل.',
-    category: 'ChatGPT',
+    model: 'Claude 3.5',
+    type: 'code',
     price: 0,
+    isFree: true,
+    rating: 5.0,
+    salesCount: 210,
+    sellerName: 'کد مستر',
     sampleOutput: null,
-    sellerName: 'سارا کاظمی',
-    rating: 4.5,
-    salesCount: 63,
-    content: 'You are a viral YouTube scriptwriter. Write a 5-minute video script about [TOPIC]. Include a strong 10-second hook, pacing visual cues, and a clear call to action.'
-  },
-  {
-    id: '8',
-    title: 'پرامپت عکاسی تبلیغاتی محصول (Product Photography)',
-    description: 'ایجاد پس‌زمینه‌های لاکچری و حرفه‌ای برای محصولات فروشگاهی.',
-    category: 'Midjourney',
-    price: 75000,
-    sampleOutput: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&auto=format&fit=crop',
-    sellerName: 'آرش رضایی',
-    rating: 4.8,
-    salesCount: 37,
-    content: 'Commercial product photography of a luxury perfume bottle, placement on smooth podium stone, natural sunlight and shadows, minimalist aesthetic, 8k --ar 4:5 --v 6.0'
-  },
-  {
-    id: '9',
-    title: 'تولید ایمیل‌های فروش و مارکتینگ با نرخ تبدیل بالا',
-    description: 'نوشتن کمپین‌های ایمیلی هدفمند جهت افزایش فروش و تعامل خریداران.',
-    category: 'Claude',
-    price: 30000,
-    sampleOutput: null,
-    sellerName: 'مهدی امیری',
-    rating: 4.4,
-    salesCount: 11,
-    content: 'Write a 3-part cold email sequence targeting B2B SaaS executives. Focus on pain points, present high-value solutions without sounding spammy, and offer a frictionless Call to Action.'
+    tags: ['React', 'Tailwind', 'کدنویسی', 'فرانت اند', 'فرمول'],
+    outputPreview: {
+      type: 'code',
+      content: `export function Button({ children }) {\n  return (\n    <button className="bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-bold py-2 px-4 rounded-xl shadow-md transition-all">\n      {children}\n    </button>\n  );\n}`,
+    },
+    content: `Act as a Senior Full-Stack Developer specialized in React.js and Tailwind CSS. Review the code snippet, rewrite components for efficiency, apply clean code principles, optimize performance, and ensure fully responsive UI elements with modern design tokens.`
   }
 ];

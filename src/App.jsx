@@ -21,9 +21,10 @@ import SellerPanel from './pages/SellerPanel';
 import Profile from './pages/Profile';
 import ContactUs from './pages/ContactUs';
 
-// کامپوننت هدر اصلی برای دسکتاپ و موبایل (اصلاح‌شده و کامپکت)
+// کامپوننت هدر اصلی برای دسکتاپ و موبایل
 function Header({ darkMode, setDarkMode }) {
-  const { user, openAuthModal } = useAuth();
+  // مقدار setIsAuthModalOpen جایگزین openAuthModal شد
+  const { user, setIsAuthModalOpen } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
 
@@ -70,10 +71,10 @@ function Header({ darkMode, setDarkMode }) {
           </nav>
         </div>
 
-        {/* دکمه‌های اکشن سمت چپ (ریز شده در موبایل) */}
+        {/* دکمه‌های اکشن سمت چپ */}
         <div className="flex items-center gap-1 xs:gap-1.5 sm:gap-3 shrink-0">
           
-          {/* تغییر تم (ریز) */}
+          {/* تغییر تم */}
           <button
             type="button"
             onClick={() => setDarkMode(!darkMode)}
@@ -92,7 +93,7 @@ function Header({ darkMode, setDarkMode }) {
             <span>فروشنده شوید</span>
           </Link>
 
-          {/* سبد خرید (ریز) */}
+          {/* سبد خرید */}
           <Link
             to="/cart"
             className="relative p-1.5 sm:p-2.5 rounded-lg sm:rounded-xl bg-slate-100 dark:bg-[#130E2A] text-[#0F172A] dark:text-slate-200 border border-slate-200/60 dark:border-purple-500/20 hover:border-[#7C3AED] transition-all shrink-0 cursor-pointer"
@@ -103,7 +104,7 @@ function Header({ darkMode, setDarkMode }) {
             </span>
           </Link>
 
-          {/* احراز هویت / پروفایل (دکمه ریز و فیکس) */}
+          {/* احراز هویت / پروفایل */}
           {user ? (
             <Link
               to="/profile"
@@ -117,7 +118,7 @@ function Header({ darkMode, setDarkMode }) {
           ) : (
             <button
               type="button"
-              onClick={() => openAuthModal && openAuthModal()}
+              onClick={() => setIsAuthModalOpen(true)}
               className="bg-[#7C3AED] hover:bg-[#6D28D9] active:scale-95 text-white text-[11px] sm:text-xs font-bold px-2.5 sm:px-4 py-1.5 sm:py-2.5 rounded-lg sm:rounded-xl transition-all shadow-md shadow-purple-500/20 shrink-0 whitespace-nowrap cursor-pointer flex items-center gap-1"
             >
               <LogIn className="w-3.5 h-3.5 sm:hidden" />

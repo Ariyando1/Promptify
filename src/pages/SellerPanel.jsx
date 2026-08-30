@@ -1,14 +1,14 @@
 // src/pages/SellerPanel.jsx
 import React, { useState } from 'react';
-import { 
-  LayoutDashboard, 
-  Package, 
-  PlusCircle, 
-  Wallet, 
-  ArrowRight, 
-  TrendingUp, 
-  Clock, 
-  CheckCircle, 
+import {
+  LayoutDashboard,
+  Package,
+  PlusCircle,
+  Wallet,
+  ArrowRight,
+  TrendingUp,
+  Clock,
+  CheckCircle,
   AlertCircle,
   UploadCloud,
   DollarSign,
@@ -20,11 +20,11 @@ import { Link } from 'react-router-dom';
 export default function SellerPanel() {
   const [activeTab, setActiveTab] = useState('dashboard');
 
-  // داده‌های نمونه به‌روزرسانی‌شده همراه با تصویر دمو
+  // داده‌های نمونه با آمار فروش صفر شده
   const [products, setProducts] = useState([
-    { id: '1', title: 'پرامپت تولید مقاله سئو شده', category: 'ChatGPT', price: 150000, sales: 24, status: 'approved', image: null },
-    { id: '2', title: 'پرامپت پرتره رئالیستیک', category: 'Midjourney', price: 85000, sales: 12, status: 'approved', image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=150&auto=format&fit=crop&q=60' },
-    { id: '3', title: 'کدنویسی خودکار React Component', category: 'Claude', price: 200000, sales: 0, status: 'pending', image: null },
+    { id: '1', title: 'پرامپت تولید مقاله سئو شده', category: 'ChatGPT', price: 0, sales: 0, status: 'approved', image: null },
+    { id: '2', title: 'پرامپت پرتره رئالیستیک', category: 'Midjourney', price: 0, sales: 0, status: 'approved', image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=150&auto=format&fit=crop&q=60' },
+    { id: '3', title: 'کدنویسی خودکار React Component', category: 'Claude', price: 0, sales: 0, status: 'pending', image: null },
   ]);
 
   const [formData, setFormData] = useState({
@@ -68,7 +68,7 @@ export default function SellerPanel() {
 
     setProducts([newProd, ...products]);
     alert('محصول جدید به همراه تصویر دمو ثبت شد و در انتظار تایید ادمین قرار گرفت.');
-    
+
     // ریست فرم
     setFormData({ title: '', category: 'ChatGPT', price: '', description: '', content: '' });
     setDemoImage(null);
@@ -79,7 +79,7 @@ export default function SellerPanel() {
   return (
     <div className="min-h-screen bg-[#FAFAFC] dark:bg-[#090710] text-[#0F172A] dark:text-slate-100 dir-rtl font-sans py-6 sm:py-8 md:py-10 lg:py-12 xl:py-16 px-3 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-24 transition-colors duration-300">
       <div className="max-w-7xl mx-auto space-y-4 sm:space-y-6">
-        
+
         {/* هدر پنل */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-[#130E2A] border border-slate-200/80 dark:border-purple-500/20 p-4 sm:p-6 rounded-xl sm:rounded-2xl lg:rounded-3xl shadow-sm transition-all">
           <div>
@@ -94,18 +94,17 @@ export default function SellerPanel() {
 
         {/* بدنه اصلی layout */}
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 sm:gap-6">
-          
+
           {/* سایدبار / تب‌های ناوبری */}
           <div className="lg:col-span-1">
             <div className="bg-white dark:bg-[#130E2A] border border-slate-200/80 dark:border-purple-500/20 rounded-xl sm:rounded-2xl p-2 sm:p-3 shadow-sm space-y-1 transition-all flex flex-row lg:flex-col overflow-x-auto lg:overflow-visible">
-              
+
               <button
                 onClick={() => setActiveTab('dashboard')}
-                className={`w-full flex items-center gap-2.5 sm:gap-3 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${
-                  activeTab === 'dashboard'
+                className={`w-full flex items-center gap-2.5 sm:gap-3 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${activeTab === 'dashboard'
                     ? 'bg-[#7C3AED] text-white shadow-md shadow-purple-500/20'
                     : 'text-[#64748B] dark:text-slate-400 hover:bg-[#FAFAFC] dark:hover:bg-[#0E0A21] hover:text-[#0F172A] dark:hover:text-slate-200'
-                }`}
+                  }`}
               >
                 <LayoutDashboard className="w-4 h-4 shrink-0" />
                 <span>داشبورد آماری</span>
@@ -113,11 +112,10 @@ export default function SellerPanel() {
 
               <button
                 onClick={() => setActiveTab('products')}
-                className={`w-full flex items-center gap-2.5 sm:gap-3 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${
-                  activeTab === 'products'
+                className={`w-full flex items-center gap-2.5 sm:gap-3 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${activeTab === 'products'
                     ? 'bg-[#7C3AED] text-white shadow-md shadow-purple-500/20'
                     : 'text-[#64748B] dark:text-slate-400 hover:bg-[#FAFAFC] dark:hover:bg-[#0E0A21] hover:text-[#0F172A] dark:hover:text-slate-200'
-                }`}
+                  }`}
               >
                 <Package className="w-4 h-4 shrink-0" />
                 <span>مدیریت محصولات</span>
@@ -125,11 +123,10 @@ export default function SellerPanel() {
 
               <button
                 onClick={() => setActiveTab('create')}
-                className={`w-full flex items-center gap-2.5 sm:gap-3 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${
-                  activeTab === 'create'
+                className={`w-full flex items-center gap-2.5 sm:gap-3 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${activeTab === 'create'
                     ? 'bg-[#7C3AED] text-white shadow-md shadow-purple-500/20'
                     : 'text-[#64748B] dark:text-slate-400 hover:bg-[#FAFAFC] dark:hover:bg-[#0E0A21] hover:text-[#0F172A] dark:hover:text-slate-200'
-                }`}
+                  }`}
               >
                 <PlusCircle className="w-4 h-4 shrink-0" />
                 <span>افزودن پرامپت جدید</span>
@@ -137,11 +134,10 @@ export default function SellerPanel() {
 
               <button
                 onClick={() => setActiveTab('payout')}
-                className={`w-full flex items-center gap-2.5 sm:gap-3 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${
-                  activeTab === 'payout'
+                className={`w-full flex items-center gap-2.5 sm:gap-3 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap ${activeTab === 'payout'
                     ? 'bg-[#7C3AED] text-white shadow-md shadow-purple-500/20'
                     : 'text-[#64748B] dark:text-slate-400 hover:bg-[#FAFAFC] dark:hover:bg-[#0E0A21] hover:text-[#0F172A] dark:hover:text-slate-200'
-                }`}
+                  }`}
               >
                 <Wallet className="w-4 h-4 shrink-0" />
                 <span>درآمد و برداشت وجه</span>
@@ -152,18 +148,18 @@ export default function SellerPanel() {
 
           {/* محتوای تب‌ها */}
           <div className="lg:col-span-3">
-            
+
             {/* ۱. داشبورد آماری */}
             {activeTab === 'dashboard' && (
               <div className="space-y-4 sm:space-y-6">
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
-                  
+
                   <div className="bg-white dark:bg-[#130E2A] border border-slate-200/80 dark:border-purple-500/20 p-4 sm:p-5 rounded-xl sm:rounded-2xl shadow-sm space-y-2 transition-all">
                     <div className="flex items-center justify-between text-[#64748B] dark:text-slate-400">
                       <span className="text-xs font-bold">مجموع درآمد کل</span>
                       <TrendingUp className="w-4 h-4 text-emerald-500" />
                     </div>
-                    <p className="text-lg sm:text-xl font-black text-[#0F172A] dark:text-white">۴,۶۲۰,۰۰۰ <span className="text-xs font-normal text-[#64748B] dark:text-slate-400">تومان</span></p>
+                    <p className="text-lg sm:text-xl font-black text-[#0F172A] dark:text-white">۰ <span className="text-xs font-normal text-[#64748B] dark:text-slate-400">تومان</span></p>
                   </div>
 
                   <div className="bg-white dark:bg-[#130E2A] border border-slate-200/80 dark:border-purple-500/20 p-4 sm:p-5 rounded-xl sm:rounded-2xl shadow-sm space-y-2 transition-all">
@@ -171,7 +167,7 @@ export default function SellerPanel() {
                       <span className="text-xs font-bold">تعداد کل فروش</span>
                       <Package className="w-4 h-4 text-[#7C3AED]" />
                     </div>
-                    <p className="text-lg sm:text-xl font-black text-[#0F172A] dark:text-white">۳۶ <span className="text-xs font-normal text-[#64748B] dark:text-slate-400">عدد</span></p>
+                    <p className="text-lg sm:text-xl font-black text-[#0F172A] dark:text-white">۰ <span className="text-xs font-normal text-[#64748B] dark:text-slate-400">عدد</span></p>
                   </div>
 
                   <div className="bg-white dark:bg-[#130E2A] border border-slate-200/80 dark:border-purple-500/20 p-4 sm:p-5 rounded-xl sm:rounded-2xl shadow-sm space-y-2 transition-all">
@@ -179,7 +175,7 @@ export default function SellerPanel() {
                       <span className="text-xs font-bold">موجودی قابل برداشت</span>
                       <Wallet className="w-4 h-4 text-purple-400" />
                     </div>
-                    <p className="text-lg sm:text-xl font-black text-[#0F172A] dark:text-white">۱,۸۵۰,۰۰۰ <span className="text-xs font-normal text-[#64748B] dark:text-slate-400">تومان</span></p>
+                    <p className="text-lg sm:text-xl font-black text-[#0F172A] dark:text-white">۰ <span className="text-xs font-normal text-[#64748B] dark:text-slate-400">تومان</span></p>
                   </div>
 
                 </div>
@@ -187,21 +183,8 @@ export default function SellerPanel() {
                 {/* وضعیت آخرین فروش‌ها */}
                 <div className="bg-white dark:bg-[#130E2A] border border-slate-200/80 dark:border-purple-500/20 rounded-xl sm:rounded-2xl lg:rounded-3xl p-4 sm:p-6 shadow-sm space-y-4 transition-all">
                   <h3 className="text-sm sm:text-base font-bold text-[#0F172A] dark:text-white">آخرین سفارش‌های دریافتی</h3>
-                  <div className="divide-y divide-slate-100 dark:divide-purple-500/10 text-xs sm:text-sm">
-                    <div className="py-3 flex items-center justify-between gap-2">
-                      <div>
-                        <p className="font-bold text-[#0F172A] dark:text-slate-100">پرامپت تولید مقاله سئو شده</p>
-                        <p className="text-[#64748B] dark:text-slate-400 text-[11px] mt-0.5">۱۴۰۳/۰۵/۲۰ - ساعت ۱۴:۳۰</p>
-                      </div>
-                      <span className="text-emerald-600 dark:text-emerald-400 font-bold shrink-0">۱۵۰,۰۰۰ تومان</span>
-                    </div>
-                    <div className="py-3 flex items-center justify-between gap-2">
-                      <div>
-                        <p className="font-bold text-[#0F172A] dark:text-slate-100">پرامپت پرتره رئالیستیک</p>
-                        <p className="text-[#64748B] dark:text-slate-400 text-[11px] mt-0.5">۱۴۰۳/۰۵/۱۹ - ساعت ۱۰:۱۵</p>
-                      </div>
-                      <span className="text-emerald-600 dark:text-emerald-400 font-bold shrink-0">۸۵,۰۰۰ تومان</span>
-                    </div>
+                  <div className="text-xs sm:text-sm text-[#64748B] dark:text-slate-400 text-center py-4 font-medium">
+                    هنوز هیچ سفارشی ثبت نشده است.
                   </div>
                 </div>
               </div>
@@ -212,8 +195,8 @@ export default function SellerPanel() {
               <div className="bg-white dark:bg-[#130E2A] border border-slate-200/80 dark:border-purple-500/20 rounded-xl sm:rounded-2xl lg:rounded-3xl p-4 sm:p-6 shadow-sm space-y-4 transition-all">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="text-sm sm:text-base font-bold text-[#0F172A] dark:text-white">لیست محصولات ثبت شده</h3>
-                  <button 
-                    onClick={() => setActiveTab('create')} 
+                  <button
+                    onClick={() => setActiveTab('create')}
                     className="bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-xs font-bold px-3.5 py-2 rounded-xl transition-all shadow-md shadow-purple-500/20 active:scale-95"
                   >
                     + جدید
@@ -280,11 +263,11 @@ export default function SellerPanel() {
                 </div>
 
                 <form onSubmit={handleCreateProduct} className="space-y-4 text-xs sm:text-sm">
-                  
+
                   {/* بخش آپلود تصویر دمو */}
                   <div className="space-y-1.5">
                     <label className="font-bold text-[#0F172A] dark:text-slate-200 block">تصویر دمو / خروجی نمونه (اختیاری)</label>
-                    
+
                     {imagePreview ? (
                       <div className="relative w-full h-48 rounded-xl overflow-hidden border border-purple-500/30 group">
                         <img src={imagePreview} alt="پیش‌نمایش دمو" className="w-full h-full object-cover" />
@@ -382,9 +365,9 @@ export default function SellerPanel() {
                 <div className="bg-[#FAFAFC] dark:bg-[#0E0A21] border border-slate-200 dark:border-purple-500/20 p-4 rounded-xl sm:rounded-2xl flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
                   <div>
                     <p className="text-xs text-[#64748B] dark:text-slate-400 font-medium">موجودی آماده تسویه</p>
-                    <p className="text-lg sm:text-xl font-black text-[#0F172A] dark:text-white mt-0.5">۱,۸۵۰,۰۰۰ <span className="text-xs font-normal text-[#64748B] dark:text-slate-400">تومان</span></p>
+                    <p className="text-lg sm:text-xl font-black text-[#0F172A] dark:text-white mt-0.5">۰ <span className="text-xs font-normal text-[#64748B] dark:text-slate-400">تومان</span></p>
                   </div>
-                  <button className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-5 py-2.5 sm:py-3 rounded-xl transition-all shadow-sm active:scale-95">
+                  <button className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-5 py-2.5 sm:py-3 rounded-xl transition-all shadow-sm active:scale-95 opacity-50 cursor-not-allowed" disabled>
                     ثبت درخواست تسویه‌حساب
                   </button>
                 </div>

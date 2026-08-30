@@ -8,23 +8,21 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import PromptCard from '../components/PromptCard';
+import { dummyPrompts } from '../services/mockData';
 
 export default function Home() {
   const navigate = useNavigate();
   const { requireAuth } = useAuth();
 
-  // Stateهای فیلتر و جستجو
   const [searchTerm, setSearchTerm] = useState('');
-  const [activeType, setActiveType] = useState('all'); // all | text | image | code
+  const [activeType, setActiveType] = useState('all'); 
   const [selectedModel, setSelectedModel] = useState('همه');
-  const [priceType, setPriceType] = useState('all'); // all | free | paid
-  const [sortBy, setSortBy] = useState('popular'); // popular | rating | price
+  const [priceType, setPriceType] = useState('all'); 
+  const [sortBy, setSortBy] = useState('popular'); 
   const [selectedPreview, setSelectedPreview] = useState(null);
 
-  // State برای باز و بسته شدن دسته‌بندی‌ها
   const [showAllCategories, setShowAllCategories] = useState(false);
 
-  // بستن مودال با دکمه Escape
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') setSelectedPreview(null);
@@ -33,7 +31,6 @@ export default function Home() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  // دسته‌بندی‌ها
   const categories = [
     { id: 'writing', name: 'نوشتن و محتوا', desc: 'مقالات، بلاگ و متن', icon: MessageSquare, href: '/search?category=writing' },
     { id: 'coding', name: 'کدنویسی و توسعه', desc: 'تولید کد، دیباگ و معماری', icon: Code, href: '/search?category=coding' },
@@ -51,63 +48,8 @@ export default function Home() {
 
   const visibleCategories = showAllCategories ? categories : categories.slice(0, 5);
 
-  const featuredPrompts = [
-    {
-      id: '1',
-      title: 'پرامپت خلق پرتره‌های سینمایی و رئالیستیک در استودیو',
-      category: 'طراحی و تصویر',
-      model: 'Midjourney',
-      type: 'image',
-      price: 120000,
-      isFree: false,
-      rating: 4.9,
-      salesCount: 142,
-      sellerName: 'آریا دیزاین',
-      description: 'تولید تصاویر پرتره فوق‌العاده با جزئیات نورپردازی استودیویی و کیفیت 8K',
-      outputPreview: {
-        type: 'image',
-        content: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1000&q=80',
-      }
-    },
-    {
-      id: '2',
-      title: 'پرامپت تولید مقاله کامل سئو شده با لحن تخصصی برند',
-      category: 'نوشتن و محتوا',
-      model: 'ChatGPT',
-      type: 'text',
-      price: 0,
-      isFree: true,
-      rating: 4.8,
-      salesCount: 89,
-      sellerName: 'سئو پرو',
-      description: 'ساختاربندی هوشمند متون وبلاگ، رعایت اصول سئو و کیوورد استافینگ استاندارد',
-      outputPreview: {
-        type: 'text',
-        content: `عنوان: بررسی جامع آینده هوش مصنوعی در بازار کار\n\nمقدمه:\nتوسعه روزافزون مدل‌های زبانی مانند GPT-4 تحول عظیمی در کسب‌وکارها ایجاد کرده است...`,
-      }
-    },
-    {
-      id: '3',
-      title: 'پکیج پرامپت‌های توسعه کامپوننت React و Tailwind CSS',
-      category: 'کدنویسی و توسعه',
-      model: 'Claude 3.5',
-      type: 'code',
-      price: 180000,
-      isFree: false,
-      rating: 5.0,
-      salesCount: 210,
-      sellerName: 'کد مستر',
-      description: 'خلق کامپوننت‌های مدرن، کاملاً Responsive و کلین‌کد برای سیستم‌های دیزاین',
-      outputPreview: {
-        type: 'code',
-        content: `export function Button({ children }) {\n  return (\n    <button className="bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-bold py-2 px-4 rounded-xl shadow-md transition-all">\n      {children}\n    </button>\n  );\n}`,
-      }
-    },
-  ];
-
-  // محاسبه هوشمند فیلترها
   const filteredPrompts = useMemo(() => {
-    return featuredPrompts.filter((prompt) => {
+    return dummyPrompts.filter((prompt) => {
       const matchesSearch = prompt.title.toLowerCase().includes(searchTerm.toLowerCase()) || 
                             prompt.description.toLowerCase().includes(searchTerm.toLowerCase());
       const matchesType = activeType === 'all' || prompt.type === activeType;
@@ -155,7 +97,6 @@ export default function Home() {
             مجموعه کامل پرامپت‌های تست‌شده برای ChatGPT ،Claude ،Midjourney و سایر ابزارها.
           </p>
 
-          {/* فرم جستجو با دکمه کامپکت در موبایل */}
           <form onSubmit={handleSearchSubmit} className="max-w-md xs:max-w-lg sm:max-w-xl md:max-w-2xl mx-auto pt-2 xs:pt-3">
             <div className="bg-white dark:bg-[#130E2A] border border-slate-200/90 dark:border-purple-500/30 rounded-2xl p-1.5 xs:p-2 flex items-center justify-between shadow-xl shadow-purple-900/5 focus-within:border-[#7C3AED] transition-all">
               <div className="flex items-center gap-2 sm:gap-3 w-full px-2">
@@ -169,7 +110,6 @@ export default function Home() {
                 />
               </div>
               
-              {/* اصلاح پدینگ و عرض دکمه جهت جلوگیری از بزرگ شدن در موبایل */}
               <button 
                 type="submit"
                 className="bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-xs sm:text-sm font-bold px-3 sm:px-6 py-2 sm:py-2.5 rounded-xl shrink-0 transition-colors shadow-md shadow-purple-500/20 active:scale-95 whitespace-nowrap"
@@ -229,7 +169,6 @@ export default function Home() {
       {/* بخش پرامپت‌ها و فیلترها */}
       <section className="max-w-full sm:max-w-2xl md:max-w-4xl lg:max-w-6xl xl:max-w-7xl mx-auto px-3 xs:px-4 sm:px-6 lg:px-8 xl:px-12 mt-10 xs:mt-12 sm:mt-16 space-y-5">
         
-        {/* نوار ابزار فیلترها */}
         <div className="flex flex-col gap-4 border-b border-slate-200 dark:border-purple-500/20 pb-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
@@ -242,7 +181,6 @@ export default function Home() {
               </p>
             </div>
 
-            {/* تب‌های نوع پرامپت */}
             <div className="flex items-center gap-1 bg-slate-200/60 dark:bg-[#130E2A] p-1 rounded-xl text-[11px] xs:text-xs font-medium border border-slate-200/60 dark:border-purple-500/20 overflow-x-auto">
               {[
                 { id: 'all', label: 'همه' },
@@ -265,10 +203,8 @@ export default function Home() {
             </div>
           </div>
 
-          {/* فیلترهای تکمیلی */}
           <div className="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs">
             <div className="flex flex-wrap items-center gap-2">
-              {/* فیلتر مدل */}
               <div className="flex items-center gap-1.5 bg-white dark:bg-[#130E2A] px-3 py-1.5 rounded-xl border border-slate-200 dark:border-purple-500/20">
                 <SlidersHorizontal className="w-3.5 h-3.5 text-[#7C3AED]" />
                 <span className="text-slate-500 dark:text-slate-400">مدل:</span>
@@ -284,7 +220,6 @@ export default function Home() {
                 </select>
               </div>
 
-              {/* فیلتر قیمت */}
               <div className="flex items-center gap-1 bg-white dark:bg-[#130E2A] p-1 rounded-xl border border-slate-200 dark:border-purple-500/20">
                 {[
                   { id: 'all', label: 'همه' },
@@ -306,7 +241,6 @@ export default function Home() {
               </div>
             </div>
 
-            {/* مرتب‌سازی */}
             <div className="flex items-center gap-1.5 bg-white dark:bg-[#130E2A] px-3 py-1.5 rounded-xl border border-slate-200 dark:border-purple-500/20">
               <ArrowUpDown className="w-3.5 h-3.5 text-slate-400" />
               <span className="text-slate-500 dark:text-slate-400">ترتیب:</span>
@@ -323,7 +257,6 @@ export default function Home() {
           </div>
         </div>
 
-        {/* گرید کارت‌ها */}
         {filteredPrompts.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 xs:gap-5 sm:gap-6">
             {filteredPrompts.map((prompt) => (
@@ -346,22 +279,6 @@ export default function Home() {
             </p>
           </div>
         )}
-      </section>
-
-      {/* بنر فروشندگان */}
-      <section className="max-w-full sm:max-w-2xl md:max-w-4xl lg:max-w-6xl xl:max-w-7xl mx-auto px-3 xs:px-4 sm:px-6 lg:px-8 xl:px-12 mt-10 xs:mt-12 sm:mt-16">
-        <div className="bg-gradient-to-r from-purple-100 to-indigo-50 dark:from-[#130E2A] dark:to-[#1A123D] rounded-2xl sm:rounded-3xl p-5 xs:p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-6 border border-purple-200 dark:border-purple-500/30 text-center sm:text-right">
-          <div className="space-y-1">
-            <h3 className="text-sm xs:text-base sm:text-lg md:text-xl font-extrabold text-slate-900 dark:text-white">کسب درآمد از مهارت پرامپت‌نویسی</h3>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-medium">پرامپت‌های کاربردی خود را قرار دهید و مستقیم درآمدزایی کنید.</p>
-          </div>
-          <Link
-            to="/seller"
-            className="w-full sm:w-auto bg-[#7C3AED] hover:bg-[#6D28D9] active:scale-95 text-white font-bold px-5 py-2.5 sm:px-7 sm:py-3 rounded-xl text-xs sm:text-sm transition-all shrink-0 shadow-lg shadow-purple-500/25 text-center"
-          >
-            شروع فروشندگی
-          </Link>
-        </div>
       </section>
 
       {/* مودال پیش‌نمایش خروجی */}
@@ -431,7 +348,7 @@ export default function Home() {
                 }}
                 className="bg-[#7C3AED] hover:bg-[#6D28D9] active:scale-95 text-white text-xs font-bold px-4 xs:px-5 py-2 xs:py-2.5 rounded-xl transition-all shadow-md shadow-purple-500/20"
               >
-                {selectedPreview.isFree ? 'دریافت رایگان' : `خرید پرامپت (${selectedPreview.price.toLocaleString('fa-IR')} تومان)`}
+                مشاهده پرامپت
               </button>
             </div>
 

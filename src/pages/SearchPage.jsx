@@ -14,9 +14,9 @@ export default function SearchPage() {
   const popularSearches = ['طراحی لوگو', 'UI/UX', 'تولید محتوای اینستاگرام'];
   
   const mockResults = [
-    { id: '1', title: 'پرامپت تولید مقاله سئو شده', category: 'ChatGPT', price: 150000, rating: 4.9 },
-    { id: '2', title: 'پرامپت پرتره رئالیستیک', category: 'Midjourney', price: 85000, rating: 4.7 },
-    { id: '3', title: 'کدنویسی خودکار React Component', category: 'Claude', price: 200000, rating: 5.0 },
+    { id: '1', title: 'پرامپت تولید مقاله سئو شده', category: 'ChatGPT', price: 0, rating: 4.9 },
+    { id: '2', title: 'پرامپت پرتره رئالیستیک', category: 'Midjourney', price: 0, rating: 4.7 },
+    { id: '3', title: 'کدنویسی خودکار React Component', category: 'Claude', price: 0, rating: 5.0 },
   ];
 
   const handleResultClick = (id) => {
