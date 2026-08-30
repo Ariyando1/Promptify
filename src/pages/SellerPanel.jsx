@@ -11,18 +11,20 @@ import {
   CheckCircle, 
   AlertCircle,
   UploadCloud,
-  DollarSign
+  DollarSign,
+  X,
+  Image as ImageIcon
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 export default function SellerPanel() {
-  const [activeTab, setActiveTab] = useState('dashboard'); // 'dashboard' | 'products' | 'create' | 'payout'
+  const [activeTab, setActiveTab] = useState('dashboard');
 
-  // داده‌های نمونه (Mock Data)
+  // داده‌های نمونه به‌روزرسانی‌شده همراه با تصویر دمو
   const [products, setProducts] = useState([
-    { id: '1', title: 'پرامپت تولید مقاله سئو شده', category: 'ChatGPT', price: 150000, sales: 24, status: 'approved' },
-    { id: '2', title: 'پرامپت پرتره رئالیستیک', category: 'Midjourney', price: 85000, sales: 12, status: 'approved' },
-    { id: '3', title: 'کدنویسی خودکار React Component', category: 'Claude', price: 200000, sales: 0, status: 'pending' },
+    { id: '1', title: 'پرامپت تولید مقاله سئو شده', category: 'ChatGPT', price: 150000, sales: 24, status: 'approved', image: null },
+    { id: '2', title: 'پرامپت پرتره رئالیستیک', category: 'Midjourney', price: 85000, sales: 12, status: 'approved', image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=150&auto=format&fit=crop&q=60' },
+    { id: '3', title: 'کدنویسی خودکار React Component', category: 'Claude', price: 200000, sales: 0, status: 'pending', image: null },
   ]);
 
   const [formData, setFormData] = useState({
@@ -33,6 +35,25 @@ export default function SellerPanel() {
     content: ''
   });
 
+  // State برای نگهداری فایل و آدرس پیش‌نمایش تصویر دمو
+  const [demoImage, setDemoImage] = useState(null);
+  const [imagePreview, setImagePreview] = useState(null);
+
+  // هندلر تغییر فایل تصویر
+  const handleImageChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setDemoImage(file);
+      setImagePreview(URL.createObjectURL(file));
+    }
+  };
+
+  // حذف تصویر انتخاب شده
+  const handleRemoveImage = () => {
+    setDemoImage(null);
+    setImagePreview(null);
+  };
+
   const handleCreateProduct = (e) => {
     e.preventDefault();
     const newProd = {
@@ -41,10 +62,17 @@ export default function SellerPanel() {
       category: formData.category,
       price: Number(formData.price),
       sales: 0,
-      status: 'pending'
+      status: 'pending',
+      image: imagePreview // ذخیره آدرس پیش‌نمایش تصویر دمو
     };
+
     setProducts([newProd, ...products]);
-    alert('محصول جدید ثبت شد و در انتظار تایید ادمین قرار گرفت.');
+    alert('محصول جدید به همراه تصویر دمو ثبت شد و در انتظار تایید ادمین قرار گرفت.');
+    
+    // ریست فرم
+    setFormData({ title: '', category: 'ChatGPT', price: '', description: '', content: '' });
+    setDemoImage(null);
+    setImagePreview(null);
     setActiveTab('products');
   };
 
@@ -196,6 +224,7 @@ export default function SellerPanel() {
                   <table className="w-full text-right text-xs sm:text-sm">
                     <thead>
                       <tr className="border-b border-slate-100 dark:border-purple-500/10 text-[#64748B] dark:text-slate-400 font-bold">
+                        <th className="py-3 px-2">تصویر دمو</th>
                         <th className="py-3 px-2">عنوان پرامپت</th>
                         <th className="py-3 px-2">دسته‌بندی</th>
                         <th className="py-3 px-2">قیمت</th>
@@ -206,6 +235,15 @@ export default function SellerPanel() {
                     <tbody className="divide-y divide-slate-100 dark:divide-purple-500/10 text-[#0F172A] dark:text-slate-200">
                       {products.map((p) => (
                         <tr key={p.id}>
+                          <td className="py-3 px-2">
+                            {p.image ? (
+                              <img src={p.image} alt={p.title} className="w-10 h-10 object-cover rounded-lg border border-slate-200 dark:border-purple-500/20" />
+                            ) : (
+                              <div className="w-10 h-10 rounded-lg bg-slate-100 dark:bg-[#0E0A21] flex items-center justify-center text-slate-400">
+                                <ImageIcon className="w-5 h-5" />
+                              </div>
+                            )}
+                          </td>
                           <td className="py-3 px-2 font-bold whitespace-nowrap">{p.title}</td>
                           <td className="py-3 px-2 whitespace-nowrap">
                             <span className="bg-purple-50 dark:bg-purple-950/50 text-[#7C3AED] dark:text-purple-300 px-2 py-0.5 rounded text-[11px] font-bold border border-purple-100 dark:border-purple-800/30">
@@ -242,6 +280,34 @@ export default function SellerPanel() {
                 </div>
 
                 <form onSubmit={handleCreateProduct} className="space-y-4 text-xs sm:text-sm">
+                  
+                  {/* بخش آپلود تصویر دمو */}
+                  <div className="space-y-1.5">
+                    <label className="font-bold text-[#0F172A] dark:text-slate-200 block">تصویر دمو / خروجی نمونه (اختیاری)</label>
+                    
+                    {imagePreview ? (
+                      <div className="relative w-full h-48 rounded-xl overflow-hidden border border-purple-500/30 group">
+                        <img src={imagePreview} alt="پیش‌نمایش دمو" className="w-full h-full object-cover" />
+                        <button
+                          type="button"
+                          onClick={handleRemoveImage}
+                          className="absolute top-3 left-3 bg-red-500 text-white p-1.5 rounded-lg shadow-md hover:bg-red-600 transition-colors"
+                        >
+                          <X className="w-4 h-4" />
+                        </button>
+                      </div>
+                    ) : (
+                      <label className="flex flex-col items-center justify-center w-full h-36 bg-[#FAFAFC] dark:bg-[#0E0A21] border-2 border-dashed border-slate-300 dark:border-purple-500/30 rounded-xl cursor-pointer hover:border-[#7C3AED] dark:hover:border-purple-400 transition-all group">
+                        <div className="flex flex-col items-center justify-center pt-5 pb-6 text-center px-4">
+                          <UploadCloud className="w-8 h-8 text-[#64748B] dark:text-slate-400 group-hover:text-[#7C3AED] dark:group-hover:text-purple-400 transition-colors mb-2" />
+                          <p className="text-xs font-bold text-[#0F172A] dark:text-slate-300">کلیک کنید یا تصویر نمونه خروجی را اینجا رها کنید</p>
+                          <p className="text-[11px] text-[#64748B] dark:text-slate-500 mt-1">فرمت‌های مجاز: PNG, JPG, WEBP (حداکثر 5 مگابایت)</p>
+                        </div>
+                        <input type="file" accept="image/*" onChange={handleImageChange} className="hidden" />
+                      </label>
+                    )}
+                  </div>
+
                   <div className="space-y-1.5">
                     <label className="font-bold text-[#0F172A] dark:text-slate-200 block">عنوان پرامپت</label>
                     <input
@@ -266,6 +332,7 @@ export default function SellerPanel() {
                         <option value="Midjourney">Midjourney</option>
                         <option value="Claude">Claude</option>
                         <option value="DALL-E">DALL-E</option>
+                        <option value="Gemini">Gemini</option>
                       </select>
                     </div>
 

@@ -3,7 +3,8 @@ import React, { useState, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   Search, Sparkles, MessageSquare, Image as ImageIcon, Code, Zap,
-  Eye, TrendingUp, X, CheckCircle2, BarChart3, ChevronLeft, SlidersHorizontal, ArrowUpDown
+  Eye, TrendingUp, X, CheckCircle2, BarChart3, ChevronLeft, SlidersHorizontal, ArrowUpDown,
+  ChevronDown, ChevronUp, Briefcase, Video, Music, GraduationCap, Languages, Bot
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import PromptCard from '../components/PromptCard';
@@ -20,13 +21,29 @@ export default function Home() {
   const [sortBy, setSortBy] = useState('popular'); // popular | rating | price
   const [selectedPreview, setSelectedPreview] = useState(null);
 
+  // State جدید برای باز و بسته شدن دسته‌بندی‌ها
+  const [showAllCategories, setShowAllCategories] = useState(false);
+
+  // ۵ دسته اولیه + دسته‌های جدید اضافه شده
   const categories = [
     { id: 'writing', name: 'نوشتن و محتوا', desc: 'مقالات، بلاگ و متن', icon: MessageSquare, href: '/search?category=writing' },
     { id: 'coding', name: 'کدنویسی و توسعه', desc: 'تولید کد، دیباگ و معماری', icon: Code, href: '/search?category=coding' },
     { id: 'marketing', name: 'بازاریابی و فروش', desc: 'کمپین، ایده و استراتژی', icon: Zap, href: '/search?category=marketing' },
     { id: 'image', name: 'طراحی و تصویر', desc: 'Midjourney و گرافیک', icon: ImageIcon, href: '/search?category=image' },
     { id: 'data', name: 'تحلیل داده', desc: 'گزارش‌گیری و فرمول‌نویسی', icon: BarChart3, href: '/search?category=data' },
+    
+    // دسته‌بندی‌های جدید (با کلیک روی دکمه نمایش داده می‌شوند)
+    { id: 'business', name: 'کسب‌وکار و مدیریت', desc: 'بزینس پلن و ایمیل کاری', icon: Briefcase, href: '/search?category=business' },
+    { id: 'video', name: 'ویدیو و انیمیشن', desc: 'Sora، Runway و سناریو', icon: Video, href: '/search?category=video' },
+    { id: 'audio', name: 'موسیقی و صدا', desc: 'Suno، ترانه‌سرایی و پادکست', icon: Music, href: '/search?category=audio' },
+    { id: 'education', name: 'آموزش و یادگیری', desc: 'خلاصه کتاب و تدریس', icon: GraduationCap, href: '/search?category=education' },
+    { id: 'translation', name: 'ترجمه و زبان', desc: 'ترجمه تخصصی و مکالمه', icon: Languages, href: '/search?category=translation' },
+    { id: 'ai-agents', name: 'عامل‌های هوشمند', desc: 'Custom GPTs و AutoGPT', icon: Bot, href: '/search?category=ai-agents' },
+    { id: 'productivity', name: 'توسعه فردی', desc: 'برنامه‌ریزی و بهره‌وری', icon: Sparkles, href: '/search?category=productivity' },
   ];
+
+  // محاسبه دسته‌بندی‌های قابل نمایش (۵ تای اول یا همه)
+  const visibleCategories = showAllCategories ? categories : categories.slice(0, 5);
 
   const featuredPrompts = [
     {
@@ -82,7 +99,7 @@ export default function Home() {
     },
   ];
 
-  // محاسبه هوشمند و آنی فیلترها (تلفیق دو کد)
+  // محاسبه هوشمند و آنی فیلترها
   const filteredPrompts = useMemo(() => {
     return featuredPrompts.filter((prompt) => {
       const matchesSearch = prompt.title.includes(searchTerm) || prompt.description.includes(searchTerm);
@@ -113,14 +130,11 @@ export default function Home() {
         <div className="absolute top-10 left-1/2 -translate-x-1/2 w-60 xs:w-72 sm:w-[500px] md:w-[600px] h-60 xs:h-72 sm:h-[500px] md:h-[600px] bg-purple-500/10 dark:bg-purple-600/15 rounded-full blur-3xl pointer-events-none -z-0"></div>
 
         <div className="max-w-xl md:max-w-3xl lg:max-w-4xl xl:max-w-5xl mx-auto text-center space-y-4 xs:space-y-5 sm:space-y-6 relative z-10">
-          
-
           <h1 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl 2xl:text-7xl font-black leading-snug xs:leading-tight tracking-tight text-[#0F172A] dark:text-white">
-         <span className='mb'>
-            پرامپت حرفه‌ای برای هر ایده‌ای <br /> 
-</span>
-
-            <span className="text-transparent  bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-500 dark:from-purple-400 dark:to-indigo-300">
+            <span className='mb'>
+              پرامپت حرفه‌ای برای هر ایده‌ای <br /> 
+            </span>
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-indigo-500 dark:from-purple-400 dark:to-indigo-300">
               همین‌جا آماده است
             </span>
           </h1>
@@ -156,14 +170,21 @@ export default function Home() {
           <h2 className="text-xs xs:text-sm sm:text-base font-extrabold text-slate-800 dark:text-slate-200">
             دسته‌بندی‌های موضوعی
           </h2>
-          <Link to="/search" className="text-[11px] xs:text-xs text-[#7C3AED] dark:text-purple-400 hover:underline font-bold flex items-center gap-0.5">
-            مشاهده همه
-            <ChevronLeft className="w-3.5 h-3.5 xs:w-4 xs:h-4" />
-          </Link>
+          <button 
+            onClick={() => setShowAllCategories(!showAllCategories)} 
+            className="text-[11px] xs:text-xs text-[#7C3AED] dark:text-purple-400 hover:underline font-bold flex items-center gap-1 cursor-pointer"
+          >
+            <span>{showAllCategories ? 'نمایش کمتر' : 'مشاهده دیگر دسته‌بندی‌ها'}</span>
+            {showAllCategories ? (
+              <ChevronUp className="w-3.5 h-3.5 xs:w-4 xs:h-4" />
+            ) : (
+              <ChevronDown className="w-3.5 h-3.5 xs:w-4 xs:h-4" />
+            )}
+          </button>
         </div>
 
-        <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 xs:gap-3 sm:gap-4">
-          {categories.map((cat) => {
+        <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 xs:gap-3 sm:gap-4 transition-all duration-300">
+          {visibleCategories.map((cat) => {
             const IconComponent = cat.icon;
             return (
               <Link

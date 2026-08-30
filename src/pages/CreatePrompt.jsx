@@ -1,7 +1,7 @@
 // src/pages/CreatePrompt.jsx
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { ArrowLeft, PlusCircle, PenTool, Hash, FileText, Code, DollarSign, Link as LinkIcon } from 'lucide-react';
+import { ArrowLeft, PlusCircle, PenTool, Hash, FileText, Code, DollarSign, Upload, X } from 'lucide-react';
 import { dummyCategories, dummyPrompts } from '../services/mockData';
 
 export default function CreatePrompt() {
@@ -13,9 +13,12 @@ export default function CreatePrompt() {
     category: 'ChatGPT',
     price: 0,
     content: '',
-    sampleOutput: '',
+    sampleOutput: null, // فایل عکس اصلی برای ارسال به سرور
     sellerName: 'کاربر آزمایشی',
   });
+
+  const [imagePreview, setImagePreview] = useState(null); // آدرس URL موقت برای پیش‌نمایش
+  const [isDragging, setIsDragging] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -23,6 +26,50 @@ export default function CreatePrompt() {
       ...prev,
       [name]: name === 'price' ? Number(value) : value,
     }));
+  };
+
+  // مدیریت انتخاب فایل عکس
+  const handleImageChange = (file) => {
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+      alert('لطفاً فقط فایل تصویری (JPG, PNG و...) انتخاب کنید.');
+      return;
+    }
+
+    setFormData((prev) => ({ ...prev, sampleOutput: file }));
+    setImagePreview(URL.createObjectURL(file));
+  };
+
+  const handleFileSelect = (e) => {
+    const file = e.target.files[0];
+    handleImageChange(file);
+  };
+
+  // Drag and Drop
+  const handleDragOver = (e) => {
+    e.preventDefault();
+    setIsDragging(true);
+  };
+
+  const handleDragLeave = () => {
+    setIsDragging(false);
+  };
+
+  const handleDrop = (e) => {
+    e.preventDefault();
+    setIsDragging(false);
+    const file = e.dataTransfer.files[0];
+    handleImageChange(file);
+  };
+
+  // حذف عکس انتخاب‌شده
+  const removeImage = () => {
+    setFormData((prev) => ({ ...prev, sampleOutput: null }));
+    if (imagePreview) {
+      URL.revokeObjectURL(imagePreview);
+      setImagePreview(null);
+    }
   };
 
   const handleSubmit = (e) => {
@@ -33,9 +80,15 @@ export default function CreatePrompt() {
       return;
     }
 
+    // نکته: اگر فرم را به Backend با FormData ارسال می‌کنید:
+    // const payload = new FormData();
+    // payload.append('title', formData.title);
+    // payload.append('sampleOutput', formData.sampleOutput); // فایل آپلود شده
+
     const newPrompt = {
       id: String(dummyPrompts.length + 1),
       ...formData,
+      sampleOutput: imagePreview || 'https://via.placeholder.com/600x400', // لینک موقت برای دمو
       rating: 5.0,
       salesCount: 0,
     };
@@ -174,20 +227,59 @@ export default function CreatePrompt() {
                 </div>
               </div>
 
-              {/* لینک عکس پیش‌نمایش */}
+              {/* آپلود تصویر دمو (جایگزین لینک URL) */}
               <div className="space-y-1.5 sm:space-y-2">
                 <label className="flex items-center gap-2 font-bold text-xs sm:text-sm text-[#0F172A] dark:text-slate-300">
-                  <LinkIcon className="w-4 h-4 text-[#7C3AED]" />
-                  <span>لینک عکس خروجی (اختیاری)</span>
+                  <Upload className="w-4 h-4 text-[#7C3AED]" />
+                  <span>تصویر خروجی نمونه (اختیاری)</span>
                 </label>
-                <input
-                  type="url"
-                  name="sampleOutput"
-                  value={formData.sampleOutput}
-                  onChange={handleChange}
-                  placeholder="https://example.com/image.jpg"
-                  className="w-full bg-[#FAFAFC] dark:bg-[#0E0A21] border border-slate-200 dark:border-purple-500/20 rounded-xl p-2.5 sm:p-3 text-xs sm:text-sm text-[#0F172A] dark:text-slate-200 focus:outline-none focus:border-[#7C3AED] dark:focus:border-purple-500 transition-all placeholder:text-[#64748B] dir-ltr text-left"
-                />
+
+                {imagePreview ? (
+                  /* باکس پیش‌نمایش تصویر */
+                  <div className="relative rounded-xl overflow-hidden border border-purple-500/30 group max-h-48 bg-[#0E0A21] flex items-center justify-center">
+                    <img
+                      src={imagePreview}
+                      alt="پیش‌نمایش خروجی"
+                      className="w-full h-48 object-cover rounded-xl"
+                    />
+                    <button
+                      type="button"
+                      onClick={removeImage}
+                      className="absolute top-2 left-2 bg-rose-500/80 hover:bg-rose-600 text-white p-1.5 rounded-lg transition-all backdrop-blur-sm shadow-md"
+                      title="حذف تصویر"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+                ) : (
+                  /* باکس آپلود Drag & Drop */
+                  <div
+                    onDragOver={handleDragOver}
+                    onDragLeave={handleDragLeave}
+                    onDrop={handleDrop}
+                    className={`relative border-2 border-dashed rounded-xl p-4 text-center cursor-pointer transition-all ${
+                      isDragging
+                        ? 'border-[#7C3AED] bg-purple-500/10'
+                        : 'border-slate-300 dark:border-purple-500/20 hover:border-[#7C3AED] dark:hover:border-purple-500/50 bg-[#FAFAFC] dark:bg-[#0E0A21]'
+                    }`}
+                  >
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleFileSelect}
+                      className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                    />
+                    <div className="flex flex-col items-center justify-center gap-1.5 pointer-events-none py-1">
+                      <Upload className="w-6 h-6 text-[#7C3AED]" />
+                      <span className="text-xs sm:text-sm font-semibold text-[#0F172A] dark:text-slate-300">
+                        تصویر را کشیده و اینجا رها کنید یا کلیک کنید
+                      </span>
+                      <span className="text-[10px] sm:text-xs text-[#64748B]">
+                        فرمت‌های مجاز: PNG، JPG، WEBP
+                      </span>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
 
